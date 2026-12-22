@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#1e140d">
-  <title>黑水虻：廚餘大胃王 | Black Soldier Fly: Food Waste Eater</title>
+  <title>黑水虻：廚餘大胃王</title>
   <style>
-/* 黑水虻：廚餘大胃王 v2 (Bilingual Edition)
+/* 黑水虻：廚餘大胃王 v2
    VOICE: 活潑但精緻的教育遊戲，像一個做工扎實的手機遊戲
    IDEA: 一個木框堆肥箱，所有介面都像貼在箱子上的標籤
    COLOUR: 堆肥深棕為底、生長綠為主色、黃金果皮的金黃為點綴
-   TYPE: 系統中文黑體 + 英文無襯線字，數字用等寬字
+   TYPE: 系統中文黑體，數字用等寬字
    LAYOUT: 上方狀態列、中間遊戲區、下方大按鈕，手機單手可操作 */
 
 :root {
@@ -36,7 +36,7 @@ html, body {
   overflow: hidden;
   background: var(--soil);
   color: var(--ink);
-  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -47,7 +47,7 @@ canvas { position: fixed; inset: 0; display: block; touch-action: none; }
 button { font-family: inherit; }
 .hidden { display: none !important; }
 
-/* ---------- 上方狀態列 / Top HUD ---------- */
+/* ---------- 上方狀態列 ---------- */
 #hud {
   position: fixed;
   top: max(8px, env(safe-area-inset-top));
@@ -92,24 +92,8 @@ button { font-family: inherit; }
   background: #efeadb;
   font-size: 0.95rem;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
 }
 .icon-btn:active { transform: scale(0.92); }
-.lang-pill-btn {
-  pointer-events: auto;
-  height: 30px;
-  padding: 0 10px;
-  border: 1.5px solid var(--green);
-  border-radius: 999px;
-  background: var(--green-l);
-  color: var(--green-d);
-  font-size: 0.78rem;
-  font-weight: 900;
-  cursor: pointer;
-}
-.lang-pill-btn:active { transform: scale(0.94); }
 
 #timebar {
   position: relative;
@@ -132,7 +116,7 @@ button { font-family: inherit; }
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
 }
 
-/* ---------- 下方操作區 / Bottom Controls ---------- */
+/* ---------- 下方操作區 ---------- */
 .bottom {
   position: fixed;
   left: 10px;
@@ -152,7 +136,7 @@ button.big {
   border-radius: 18px;
   background: linear-gradient(#45ad74, var(--green));
   color: #fff;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 900;
   cursor: pointer;
   box-shadow: 0 5px 0 var(--green-d), var(--shadow);
@@ -177,7 +161,7 @@ button.big:disabled { filter: grayscale(1) brightness(0.85); cursor: default; }
   background: rgba(255, 253, 246, 0.95);
   box-shadow: var(--shadow);
 }
-.meter-label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.88rem; margin-bottom: 7px; gap: 6px; }
+.meter-label { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.9rem; margin-bottom: 7px; }
 #tempText { color: var(--green); }
 #tempText.warn { color: #d98200; }
 #tempText.hot { color: var(--red); }
@@ -203,13 +187,13 @@ button.bin {
   transition: transform 0.06s, background 0.2s, border-color 0.2s;
 }
 button.bin i { font-style: normal; font-size: 2rem; line-height: 1; }
-button.bin span { font-size: 0.95rem; font-weight: 900; color: var(--ink); }
+button.bin span { font-size: 1rem; font-weight: 900; color: var(--ink); }
 button.bin small { font-size: 0.68rem; color: #9a9480; }
 button.bin:active { transform: translateY(4px); box-shadow: 0 1px 0 #c4b897, var(--shadow); }
 button.bin.right { background: #d4f5df; border-color: var(--green); }
 button.bin.wrong { background: #ffe0dc; border-color: var(--red); }
 
-/* ---------- 知識卡小徽章 / Knowledge Badge ---------- */
+/* ---------- 知識卡小徽章（不擋畫面） ---------- */
 #kbadge {
   position: fixed;
   right: 10px;
@@ -231,7 +215,7 @@ button.bin.wrong { background: #ffe0dc; border-color: var(--red); }
 #kbadge.show { opacity: 1; transform: none; }
 .ksrc { font-size: 0.7rem; color: var(--muted); margin-top: 3px; }
 
-/* ---------- 提示 / Toast ---------- */
+/* ---------- 提示 ---------- */
 #toast {
   position: fixed;
   left: 0;
@@ -258,7 +242,7 @@ button.bin.wrong { background: #ffe0dc; border-color: var(--red); }
 #toast.bad { background: #ffe4df; color: #8f1d12; }
 #toast.good { background: #ddf6e6; color: var(--green-d); }
 
-/* ---------- 倒數 / Countdown ---------- */
+/* ---------- 倒數 ---------- */
 #countdown {
   position: fixed;
   inset: 0;
@@ -275,7 +259,7 @@ button.bin.wrong { background: #ffe0dc; border-color: var(--red); }
 #countdown span { animation: pop 0.7s ease-out both; }
 @keyframes pop { 0% { transform: scale(1.6); opacity: 0; } 30% { transform: none; opacity: 1; } 100% { transform: none; opacity: 1; } }
 
-/* ---------- 面板 / Modal Panels ---------- */
+/* ---------- 面板 ---------- */
 #panel {
   position: fixed;
   inset: 0;
@@ -290,7 +274,6 @@ button.bin.wrong { background: #ffe0dc; border-color: var(--red); }
 #panel:empty { display: none; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 .card {
-  position: relative;
   width: 100%;
   max-width: 560px;
   max-height: calc(100vh - 28px);
@@ -305,35 +288,20 @@ button.bin.wrong { background: #ffe0dc; border-color: var(--red); }
   animation: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 @keyframes rise { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
-.card-lang-btn {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  height: 32px;
-  padding: 0 12px;
-  border: 2px solid var(--green);
-  border-radius: 999px;
-  background: var(--green-l);
-  color: var(--green-d);
-  font-size: 0.8rem;
-  font-weight: 900;
-  cursor: pointer;
-}
-.card-lang-btn:active { transform: scale(0.94); }
 .card .icon { font-size: 3.2rem; line-height: 1; margin-bottom: 4px; }
-.card h1 { color: var(--green-d); font-size: clamp(1.4rem, 5.5vw, 1.9rem); line-height: 1.2; margin-bottom: 6px; padding-top: 6px; }
-.card h2 { color: var(--green-d); font-size: 1.35rem; margin-bottom: 8px; padding-top: 4px; }
+.card h1 { color: var(--green-d); font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.15; margin-bottom: 6px; }
+.card h2 { color: var(--green-d); font-size: 1.35rem; margin-bottom: 8px; }
 .card .sub { color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
 .card ul { list-style: none; text-align: left; margin: 10px 0 14px; }
-.card li { padding: 8px 12px; margin: 6px 0; border-radius: 12px; background: var(--green-l); line-height: 1.55; font-size: 0.94rem; }
+.card li { padding: 8px 12px; margin: 6px 0; border-radius: 12px; background: var(--green-l); line-height: 1.55; font-size: 0.95rem; }
 .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
 .go, .ghost {
   min-height: 50px;
-  padding: 0 26px;
+  padding: 0 30px;
   border-radius: 14px;
-font-size: 1.1rem;
-font-weight: 900;
-cursor: pointer;
+  font-size: 1.15rem;
+  font-weight: 900;
+  cursor: pointer;
 }
 .go { border: none; background: linear-gradient(#45ad74, var(--green)); color: #fff; box-shadow: 0 5px 0 var(--green-d); }
 .go:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--green-d); }
@@ -341,15 +309,16 @@ cursor: pointer;
 .best { font-size: 0.9rem; color: var(--muted); margin: 4px 0 10px; }
 .best b { color: #c47f00; }
 .foot { font-size: 0.72rem; color: #9a9480; margin-top: 12px; }
-/* 結算 / Results */
+
+/* 結算 */
 .stars { font-size: 2.2rem; letter-spacing: 4px; margin: 2px 0; }
 .stars .off { filter: grayscale(1); opacity: 0.3; }
 .rank { font-size: 1.1rem; font-weight: 900; color: var(--green-d); }
 .big-score { font: 900 3rem/1.1 Consolas, monospace; color: #e07800; margin: 2px 0 8px; }
-.breakdown { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.9rem; }
+.breakdown { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.92rem; }
 .breakdown td { padding: 6px 4px; border-bottom: 1px solid #ece6d4; text-align: left; }
 .breakdown td.n { text-align: right; font-family: Consolas, monospace; font-weight: 800; white-space: nowrap; }
-.fact { text-align: left; background: #fff6d6; border-left: 5px solid var(--gold); border-radius: 12px; padding: 10px 12px; margin: 10px 0; line-height: 1.6; font-size: 0.92rem; }
+.fact { text-align: left; background: #fff6d6; border-left: 5px solid var(--gold); border-radius: 12px; padding: 10px 12px; margin: 10px 0; line-height: 1.6; font-size: 0.93rem; }
 .fact .bar2 { height: 12px; border-radius: 6px; background: #ece6d4; margin: 8px 0 4px; overflow: hidden; }
 .fact .bar2 div { height: 100%; background: var(--green); }
 .kgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; text-align: left; margin: 8px 0 14px; }
@@ -357,1074 +326,1629 @@ cursor: pointer;
 .kitem b { display: block; font-size: 0.9rem; margin-bottom: 2px; }
 .kitem.locked { background: #efece3; color: #a8a392; }
 .ktitle { text-align: left; font-weight: 900; margin-top: 8px; }
-/* ---------- 第 4 關問答 / Stage 4 Quiz ---------- */
+
+/* ---------- 第 4 關問答 ---------- */
 #quizUI {
-position: fixed;
-inset: 0;
-z-index: 6;
-display: flex;
-align-items: center;
-justify-content: center;
-padding: 100px 14px 20px;
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 14px 20px;
 }
 .qcard {
-width: 100%;
-max-width: 540px;
-background: var(--paper);
-border-radius: 22px;
-padding: 20px;
-box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-border: 4px solid var(--gold);
-animation: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  width: 100%;
+  max-width: 540px;
+  background: var(--paper);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  border: 4px solid var(--gold);
+  animation: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .qnum { font-size: 0.8rem; font-weight: 800; color: #9a7400; margin-bottom: 6px; }
-.qtext { font-size: 1.15rem; font-weight: 900; line-height: 1.5; margin-bottom: 14px; }
+.qtext { font-size: 1.2rem; font-weight: 900; line-height: 1.5; margin-bottom: 14px; }
 .qopt {
-display: block;
-width: 100%;
-min-height: 54px;
-margin: 8px 0;
-padding: 10px 14px;
-border: 2px solid #e2dbc6;
-border-radius: 14px;
-background: #fff;
-font-size: 1rem;
-font-weight: 700;
-text-align: left;
-cursor: pointer;
-transition: background 0.2s, border-color 0.2s;
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  margin: 8px 0;
+  padding: 10px 14px;
+  border: 2px solid #e2dbc6;
+  border-radius: 14px;
+  background: #fff;
+  font-size: 1.02rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
 }
 .qopt:active { transform: scale(0.99); }
 .qopt.right { background: #d4f5df; border-color: var(--green); }
 .qopt.wrong { background: #ffe0dc; border-color: var(--red); }
 .qopt:disabled { cursor: default; }
-.qexp { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #fff6d6; font-size: 0.92rem; line-height: 1.6; }
+.qexp { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #fff6d6; font-size: 0.93rem; line-height: 1.6; }
+
 @media (max-width: 600px) {
-.pill { height: 36px; padding: 0 8px; font-size: 0.8rem; gap: 4px; }
-.pill .lbl { display: none; }
-#score { font-size: 1.02rem; }
-.icon-btn { width: 28px; height: 28px; font-size: 0.85rem; }
-.lang-pill-btn { height: 26px; padding: 0 7px; font-size: 0.72rem; }
-button.big { min-height: 62px; font-size: 1.05rem; flex: 1 1 0; }
-button.bin { min-height: 88px; }
-#kbadge { top: 50px; font-size: 0.72rem; }
-.card { padding: 18px 15px; }
-#toast { bottom: 130px; font-size: 0.9rem; }
+  .pill { height: 36px; padding: 0 9px; font-size: 0.82rem; gap: 4px; }
+  .pill .lbl { display: none; }
+  #score { font-size: 1.05rem; }
+  .icon-btn { width: 28px; height: 28px; font-size: 0.85rem; }
+  button.big { min-height: 62px; font-size: 1.1rem; flex: 1 1 0; }
+  button.bin { min-height: 88px; }
+  #kbadge { top: 50px; font-size: 0.72rem; }
+  .card { padding: 18px 15px; }
+  #toast { bottom: 130px; font-size: 0.9rem; }
 }
+
 @media (prefers-reduced-motion: reduce) {
-*, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
 /* ---------- 檔案預覽時的說明卡（程式執行後會移除） ---------- */
 #fallback {
-position: fixed;
-inset: 0;
-z-index: 50;
-display: flex;
-align-items: center;
-justify-content: center;
-padding: 20px;
-background: #2a1c12;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #2a1c12;
 }
 .fb-card {
-max-width: 420px;
-width: 100%;
-background: #fffdf6;
-border: 4px solid #2f8f5b;
-border-radius: 22px;
-padding: 24px 22px;
-text-align: center;
-color: #1f2a22;
-line-height: 1.6;
+  max-width: 420px;
+  width: 100%;
+  background: #fffdf6;
+  border: 4px solid #2f8f5b;
+  border-radius: 22px;
+  padding: 24px 22px;
+  text-align: center;
+  color: #1f2a22;
+  line-height: 1.6;
 }
 .fb-icon { font-size: 3rem; line-height: 1; }
-.fb-card h1 { color: #1d5e3b; font-size: 1.5rem; margin: 6px 0 10px; }
-.fb-card p { margin: 8px 0; font-size: 0.95rem; }
+.fb-card h1 { color: #1d5e3b; font-size: 1.6rem; margin: 6px 0 10px; }
+.fb-card p { margin: 8px 0; font-size: 1rem; }
 .fb-step { text-align: left; background: #e3f4e9; border-radius: 12px; padding: 8px 12px; }
 .fb-link {
-display: block;
-margin: 8px 0 14px;
-padding: 14px;
-border-radius: 14px;
-background: #2f8f5b;
-color: #fff;
-font-size: 1.15rem;
-font-weight: 900;
-text-decoration: none;
+  display: block;
+  margin: 8px 0 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #2f8f5b;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 900;
+  text-decoration: none;
 }
 .fb-foot { font-size: 0.75rem; color: #9a9480; }
 
+</style>
+</head>
+<body>
+  <!-- 手機預覽（不執行程式）時顯示的說明；遊戲程式一啟動就會移除 -->
+  <div id="fallback">
+    <div class="fb-card">
+      <div class="fb-icon">🪰</div>
+      <h1>黑水虻：廚餘大胃王</h1>
+      <p>你現在看到的是<b>檔案預覽</b>，手機預覽不能執行遊戲。</p>
+      <p class="fb-step">📱 <b>手機</b>：點下面的網址，就能直接玩</p>
+      <a class="fb-link" href="https://bsf-zerowaste.github.io">bsf-zerowaste.github.io</a>
+      <p class="fb-step">💻 <b>電腦</b>：下載這個檔案後，用 Chrome 或 Edge 開啟</p>
+      <p class="fb-foot">惜物一｜AI 創想 Zero Waste — 廚餘減量行動</p>
+    </div>
+  </div>
+  <canvas id="game"></canvas>
 
-🪰
-黑水虻：廚餘大胃王
-Black Soldier Fly: Food Waste Eater
-你現在看到的是檔案預覽，手機預覽不能執行遊戲。
-You are viewing a static file preview. Please open in a browser to play.
-📱 手機 / Mobile：點下面的網址直接玩 / Tap link to play
-bsf-zerowaste.github.io
-💻 電腦 / Desktop：下載後用 Chrome 或 Edge 開啟 / Open in Chrome or Edge
-惜物一｜AI 創想 Zero Waste — 廚餘減量行動
-第 1 關
-分數0
+  <!-- 上方狀態列 -->
+  <div id="hud" class="hidden">
+    <div class="hud-row">
+      <div class="pill"><span id="stageName">第 1 關</span></div>
+      <div class="pill"><span class="lbl">分數</span><b id="score">0</b><span id="combo"></span></div>
+      <div class="pill">
+        <span id="hearts"></span>
+        <button id="pauseBtn" class="icon-btn" aria-label="暫停">⏸</button>
+        <button id="muteBtn" class="icon-btn" aria-label="音效">🔊</button>
+      </div>
+    </div>
+    <div id="timebar" class="hidden"><div id="timefill"></div><span id="timetext"></span></div>
+  </div>
 
+  <!-- 第 1 關 -->
+  <div id="prepUI" class="bottom hidden">
+    <button id="crushBtn" class="big">🔨 破碎<small>連續點擊</small></button>
+    <button id="chipBtn" class="big hidden">🪵 加木屑<small>變乾</small></button>
+    <button id="waterBtn" class="big blue hidden">💧 加水<small>變濕</small></button>
+  </div>
 
-EN
-⏸
-🔊
+  <!-- 第 2 關 -->
+  <div id="feedUI" class="bottom hidden">
+    <div class="meter">
+      <div class="meter-label"><span>🌡️ 堆肥溫濕度</span><span id="tempText">正常</span></div>
+      <div class="bar"><div id="tempFill"></div><div class="redzone"></div></div>
+    </div>
+    <button id="ventBtn" class="big">💨 通風<small>空白鍵</small></button>
+  </div>
 
+  <!-- 第 3 關 -->
+  <div id="sortUI" class="bottom hidden">
+    <button class="bin" data-bin="feed"><i>🐔</i><span>動物飼料</span><small>1</small></button>
+    <button class="bin" data-bin="oil"><i>⛽</i><span>生質油</span><small>2</small></button>
+    <button class="bin" data-bin="fert"><i>🌱</i><span>有機肥料</span><small>3</small></button>
+  </div>
 
+  <!-- 第 4 關 -->
+  <div id="quizUI" class="hidden"></div>
 
-🔨 破碎連續點擊
-🪵 加木屑變乾
-💧 加水變濕
-🌡️ 堆肥溫濕度正常
+  <div id="kbadge" role="status" aria-live="polite"></div>
+  <div id="toast"></div>
+  <div id="countdown" class="hidden"></div>
+  <div id="panel"></div>
 
-
-💨 通風空白鍵
-🐔動物飼料1
-⛽生質油2
-🌱有機肥料3
+  <script>
 'use strict';
 /* =====================================================================
-黑水虻：廚餘大胃王 v2 — 中英雙語版 (Bilingual Edition)
-第 1 關 前處理 → 第 2 關 幼蟲大胃王 → 第 3 關 產出分流 → 第 4 關 知識快問快答
-===================================================================== */
+   黑水虻：廚餘大胃王 v2
+   第 1 關 前處理 → 第 2 關 幼蟲大胃王 → 第 3 關 產出分流 → 第 4 關 知識快問快答
+   不需要任何外部函式庫；電腦、手機瀏覽器都能玩
+   知識內容全部取自「惜物一」小組簡報
+   ===================================================================== */
 (function () {
-const fb = document.getElementById('fallback');
-if (fb) fb.remove();
-const $ = id => document.getElementById(id);
-const cv = $('game');
-const ctx = cv.getContext('2d');
-const rand = (a, b) => a + Math.random() * (b - a);
-const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-const lerp = (a, b, t) => a + (b - a) * t;
-const pick = arr => arr[Math.floor(Math.random() * arr.length)];
-const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const TAU = Math.PI * 2;
-const store = {
-get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch () { return d; } },
-set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch () { } },
-};
-const vibrate = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (_) { } };
-/* -------------------------------------------------------------------
-雙語字典 / Bilingual Translations (zh / en)
-------------------------------------------------------------------- */
-let LANG = store.get('bsf-lang', 'zh');
-const I18N = {
-zh: {
-title: '黑水虻：廚餘大胃王',
-subtitle: '豬不能吃的廚餘，交給黑水虻！
-帶領幼蟲完成一次「廚餘全循環」',
-homeBullets: [
-'🔨 第 1 關｜前處理：破碎熟廚餘，把水分調到剛剛好',
-'🐛 第 2 關｜幼蟲大胃王：60 秒吃掉最多廚餘，避開塑膠和金屬',
-'♻️ 第 3 關｜產出分流：蟲體變飼料、生質油，蟲糞變肥料',
-'💡 第 4 關｜知識快問快答：答對解鎖更多知識卡',
-],
-bestScore: b => 最高紀錄 <b>${b}</b> 分　｜　,
-dexCount: (o, t) => 知識圖鑑 <b>${o}</b> / ${t},
-startBtn: '開始挑戰',
-dexBtn: '知識圖鑑',
-footHome: '惜物一｜AI 創想 Zero Waste — 廚餘減量行動',
-dexTitle: (o, t) => 知識圖鑑 ${o} / ${t},
-dexSub: '內容整理自「惜物一」小組簡報',
-lockedTitle: '🔒 ？？？',
-lockedDesc: '玩遊戲解鎖這張知識卡',
-backBtn: '回首頁',
-stageLabel: { prep: '第 1 關', feed: '第 2 關', sort: '第 3 關', quiz: '第 4 關' },
-scoreLbl: '分數',
-pauseTitle: '暫停中',
-pauseSub: (s, c, t) => 目前 ${s} 分｜已解鎖知識卡 ${c} / ${t},
-resumeBtn: '繼續',
-homeBtn: '回首頁',
-readyBtn: '準備好了！',
-countdownGo: '開始！',
-kbadge: (c, t) => 💡 +1 知識卡（${c}/${t}）,
-freshCardsTitle: n => 💡 剛剛解鎖的知識卡（${n} 張）,
-intro: {
-prep: {
-title: '第 1 關｜前處理',
-lines: [
-'台灣的熟廚餘油、鹽高、水分多，直接倒給幼蟲會出問題。',
-'① 連續點 🔨 破碎，把廚餘打碎。',
-'② 用 🪵 加木屑（變乾）和 💧 加水（變濕），讓指針停在綠色區 3 秒。',
-'電腦：空白鍵破碎、← 加木屑、→ 加水。越快完成分數越高。',
-],
-},
-feed: {
-title: '第 2 關｜幼蟲大胃王（60 秒）',
-lines: [
-'手機：手指按住畫面，幼蟲會爬向手指的位置，放開會慢慢往前。',
-'電腦：移動滑鼠，或用方向鍵／WASD。',
-'🍎🥬🍌🍚 廚餘 +10，幼蟲會越吃越胖；連續吃有 Combo ×4。🍊 黃金果皮 +30，💖 補一條命。',
-'🥤🔋🥫🛍️ 塑膠和金屬不能分解，碰到扣一條命！',
-'吃越多堆肥越熱，太熱幼蟲會變慢：按 💨 通風（空白鍵）降溫。',
-],
-},
-sort: {
-title: '第 3 關｜產出分流',
-lines: [
-'黑水虻吃完廚餘後，產出全部再利用！',
-'🐛 蟲體 → 🐔 動物飼料 或 ⛽ 生質油',
-'🟫 蟲糞 → 🌱 有機肥料',
-'共 10 個產物，點下方按鈕（或鍵盤 1／2／3）。答錯會告訴你正確答案。',
-],
-},
-quiz: {
-title: '第 4 關｜知識快問快答',
-lines: [
-'剛剛解鎖的知識，你記住了嗎？',
-'共 3 題，每題 15 秒。答對 +40，越快答對加越多。',
-'答對還會解鎖新的知識卡！',
-],
-},
-},
-// Stage 1
-crushBtn: '🔨 破碎連續點擊',
-chipBtn: '🪵 加木屑變乾',
-waterBtn: '💧 加水變濕',
-crushDoneToast: '破碎完成！現在把水分調到綠色區',
-prepDoneFloat: b => 前處理完成 +${b},
-crushPct: p => 破碎進度 ${p}%,
-cookedWaste: '熟廚餘',
-tooDry: '太乾',
-optimal: '適中',
-tooWet: '太濕',
-moistureGauge: '水分計',
-// Stage 2
-secUnit: s => ${s} 秒,
-meterTitle: '🌡️ 堆肥溫濕度',
-tempNormal: '正常',
-tempHigh: '偏高',
-tempHot: '過熱！幼蟲變慢',
-ventBtn: '💨 通風空白鍵',
-ventCd: s => 💨 ${s}<small>冷卻中</small>,
-overheatToast: '🔥 太熱了！按「通風」降溫',
-overheatHurt: '🔥 太熱了！幼蟲受不了',
-touchHint: '按住畫面，幼蟲會爬向手指',
-comboFloat: (c, m) => 🔥 ${c} 連吃！×${m},
-hazardHit: n => ❌ ${n}不能分解！,
-larvaDead: '💔 幼蟲撐不住了…',
-timeUpFeed: e => ⏰ 時間到！共吃掉 ${e} 份廚餘,
-// Stage 3
-binFeed: '動物飼料',
-binOil: '生質油',
-binFert: '有機肥料',
-binFull: { feed: '🐔 動物飼料', oil: '⛽ 生質油', fert: '🌱 有機肥料' },
-sortScoreLbl: (r, t) => 答對 ${r} / ${t},
-sortSlow: (n, b, w) => ⌛ 太慢了！「${n}」→ ${b}<br><small>${w}</small>,
-sortWrong: (n, b, w) => 「${n}」→ ${b}<br><small>${w}</small>,
-sortDone: (r, t) => 分流完成！答對 ${r} / ${t},
-// Stage 4
-qNum: (i, t) => 第 ${i} / ${t} 題,
-qOk: '✔ 答對了！',
-qTimeout: '⌛ 時間到！',
-qWrong: '✘ 差一點！',
-// Results
-rankDead: '幼蟲倒下了，再挑戰一次！',
-ranks: ['', '見習分解者', '循環農業達人', '黑水虻養殖大師'],
-scoreSuffix: s => ${s} 分,
-newRecord: '🏆 新紀錄！',
-bestRecord: b => 最高紀錄 <b>${b}</b> 分,
-rowPrep: '🔨 前處理',
-rowFeed: (e, kg, mc) => 🐛 幼蟲大胃王（吃了 ${e} 份，處理 ${kg} kg，最高連吃 ${mc}）,
-rowSort: (r, t) => ♻️ 產出分流（答對 ${r} / ${t}）,
-rowQuiz: r => 💡 快問快答（答對 ${r} / 3）,
-realWorldFact: (nat, tot, pct) => 📊 <b>真實世界：</b>2025 年全國黑水虻每天約處理 <b>${nat} 公噸</b>廚餘， 但全國廚餘每天約 <b>${tot.toLocaleString()} 公噸</b>，只占約 <b>${pct}%</b>。 <div class="bar2"><div style="width:${Math.max(2, +pct)}%"></div></div> 環境部目標：2026 年底每日 213 公噸，2027 年 6 月起 237 公噸。最根本的方法，還是從自己開始少產生廚餘。,
-unlockedRun: (c, t) => 💡 本局解鎖知識卡 ${c} / ${t},
-againBtn: '再玩一次',
-footResult: '資料來源：惜物一小組簡報（UNEP、UNFCCC、中央社、上下游、公視、Eawag、TVBS）',
-},
-en: {
-title: 'Black Soldier Fly:
-Food Waste Eater',
-subtitle: 'Food scraps pigs cannot eat go to Black Soldier Flies!
-Guide the larvae through a complete food waste loop.',
-homeBullets: [
-'🔨 Stage 1 | Pre-treatment: Shred cooked scraps & balance moisture',
-'🐛 Stage 2 | Hungry Larvae: Eat max waste in 60s; avoid plastic & metal',
-'♻️ Stage 3 | Output Sorting: Turn larvae into feed/bio-oil & frass into fertilizer',
-'💡 Stage 4 | Eco Quiz: Answer fast to unlock knowledge cards',
-],
-bestScore: b => Best: <b>${b}</b> pts　|　,
-dexCount: (o, t) => Knowledge Deck: <b>${o}</b> / ${t},
-startBtn: 'Start Challenge',
-dexBtn: 'Knowledge Deck',
-footHome: 'Zero Waste Team 1 | AI Idea — Food Waste Reduction Action',
-dexTitle: (o, t) => Knowledge Deck ${o} / ${t},
-dexSub: 'Compiled from "Zero Waste Team 1" presentation',
-lockedTitle: '🔒 ???',
-lockedDesc: 'Play the game to unlock this card',
-backBtn: 'Home',
-stageLabel: { prep: 'Stage 1', feed: 'Stage 2', sort: 'Stage 3', quiz: 'Stage 4' },
-scoreLbl: 'Score',
-pauseTitle: 'Paused',
-pauseSub: (s, c, t) => Score: ${s} pts | Cards Unlocked: ${c} / ${t},
-resumeBtn: 'Resume',
-homeBtn: 'Home',
-readyBtn: "I'm Ready!",
-countdownGo: 'GO!',
-kbadge: (c, t) => 💡 +1 Card (${c}/${t}),
-freshCardsTitle: n => 💡 Newly Unlocked Cards (${n}),
-intro: {
-prep: {
-title: 'Stage 1 | Pre-treatment',
-lines: [
-'Cooked food waste is oily, salty, and too wet for larvae to eat directly.',
-'① Tap 🔨 Shred repeatedly to grind the waste.',
-'② Use 🪵 Wood Chips (drier) & 💧 Water (wetter) to hold the needle in the green zone for 3s.',
-'Keyboard: Space to shred, ← Chips, → Water. Faster = higher score!',
-],
-},
-feed: {
-title: 'Stage 2 | Hungry Larvae (60s)',
-lines: [
-'Touch: Hold on screen to guide the larva toward your finger.',
-'Desktop: Move mouse or use Arrow Keys / WASD.',
-'🍎🥬🍌🍚 Scraps +10 (grow fatter, up to Combo ×4). 🍊 Golden Peel +30, 💖 +1 Life.',
-'🥤🔋🥫🛍️ Plastic & metal are non-biodegradable—touching costs 1 life!',
-'Eating heats up the compost: tap 💨 Ventilate (Space) to cool down.',
-],
-},
-sort: {
-title: 'Stage 3 | Output Sorting',
-lines: [
-'After Black Soldier Flies consume waste, 100% of outputs are reused!',
-'🐛 Larvae → 🐔 Animal Feed or ⛽ Bio-oil',
-'🟫 Frass (Droppings) → 🌱 Organic Fertilizer',
-'Sort 10 items using the buttons below (or keys 1 / 2 / 3).',
-],
-},
-quiz: {
-title: 'Stage 4 | Quick Eco Quiz',
-lines: [
-'Do you remember the facts you just unlocked?',
-'3 questions, 15s each. Correct answer = +40 pts + speed bonus.',
-'Answering right also unlocks new knowledge cards!',
-],
-},
-},
-// Stage 1
-crushBtn: '🔨 ShredTap rapidly',
-chipBtn: '🪵 Wood ChipsMake drier',
-waterBtn: '💧 Add WaterMake wetter',
-crushDoneToast: 'Shredded! Now keep moisture in the green zone',
-prepDoneFloat: b => Pre-treatment Done +${b},
-crushPct: p => Shredded: ${p}%,
-cookedWaste: 'Cooked Food Waste',
-tooDry: 'Too Dry',
-optimal: 'Optimal',
-tooWet: 'Too Wet',
-moistureGauge: 'Moisture Meter',
-// Stage 2
-secUnit: s => ${s}s,
-meterTitle: '🌡️ Compost Temp/Humidity',
-tempNormal: 'Normal',
-tempHigh: 'Warm',
-tempHot: 'Overheating! Slowed',
-ventBtn: '💨 VentilateSpacebar',
-ventCd: s => 💨 ${s}s<small>Cooling...</small>,
-overheatToast: '🔥 Too hot! Tap "Ventilate" to cool down',
-overheatHurt: '🔥 Overheated! Larva hurt',
-touchHint: 'Hold screen to guide larva to your finger',
-comboFloat: (c, m) => 🔥 ${c} Combo! ×${m},
-hazardHit: n => ❌ ${n} cannot decompose!,
-larvaDead: '💔 Larva ran out of health...',
-timeUpFeed: e => ⏰ Time's up! Ate ${e} waste items,
-// Stage 3
-binFeed: 'Animal Feed',
-binOil: 'Bio-oil',
-binFert: 'Organic Fertilizer',
-binFull: { feed: '🐔 Animal Feed', oil: '⛽ Bio-oil', fert: '🌱 Organic Fertilizer' },
-sortScoreLbl: (r, t) => Correct: ${r} / ${t},
-sortSlow: (n, b, w) => ⌛ Too slow! "${n}" → ${b}<br><small>${w}</small>,
-sortWrong: (n, b, w) => "${n}" → ${b}<br><small>${w}</small>,
-sortDone: (r, t) => Sorting Complete! ${r} / ${t} Correct,
-// Stage 4
-qNum: (i, t) => Question ${i} / ${t},
-qOk: '✔ Correct!',
-qTimeout: '⌛ Time’s up!',
-qWrong: '✘ Not quite!',
-// Results
-rankDead: 'The larva collapsed—try again!',
-ranks: ['', 'Apprentice Decomposer', 'Circular Farming Pro', 'BSF Master'],
-scoreSuffix: s => ${s} pts,
-newRecord: '🏆 New High Score!',
-bestRecord: b => Best: <b>${b}</b> pts,
-rowPrep: '🔨 Pre-treatment',
-rowFeed: (e, kg, mc) => 🐛 Hungry Larvae (${e} eaten, ${kg} kg processed, max combo ${mc}),
-rowSort: (r, t) => ♻️ Output Sorting (${r} / ${t} correct),
-rowQuiz: r => 💡 Quick Eco Quiz (${r} / 3 correct),
-realWorldFact: (nat, tot, pct) => 📊 <b>Real-World Data:</b> In 2025, Black Soldier Flies in Taiwan processed ~<b>${nat} metric tons</b> of food waste daily, out of ~<b>${tot.toLocaleString()} metric tons</b> generated nationwide (only ~<b>${pct}%</b>). <div class="bar2"><div style="width:${Math.max(2, +pct)}%"></div></div> MOENV Goal: 213 tons/day by late 2026, and 237 tons/day by June 2027. The best solution starts with reducing waste at the source!,
-unlockedRun: (c, t) => 💡 Cards Unlocked This Run: ${c} / ${t},
-againBtn: 'Play Again',
-footResult: 'Sources: Zero Waste Team 1 (UNEP, UNFCCC, CNA, News&Market, PTS, Eawag, TVBS)',
-}
-};
-const T = () => I18N[LANG];
-function applyStaticLang() {
-const t = T();
-document.documentElement.lang = LANG === 'zh' ? 'zh-Hant' : 'en';
-$('scoreLbl').textContent = t.scoreLbl;
-$('langHudBtn').textContent = LANG === 'zh' ? 'EN' : '中文';
-$('crushBtn').innerHTML = t.crushBtn;
-$('chipBtn').innerHTML = t.chipBtn;
-$('waterBtn').innerHTML = t.waterBtn;
-$('meterTitle').textContent = t.meterTitle;
-$('binFeed').textContent = t.binFeed;
-$('binOil').textContent = t.binOil;
-$('binFert').textContent = t.binFert;
-if (G.scene !== 'title' && G.scene !== 'result') {
-$('stageName').textContent = t.stageLabel[G.scene] || t.stageLabel[G.nextStage] || '';
-}
-updateTempUI();
-}
-function toggleLang() {
-LANG = LANG === 'zh' ? 'en' : 'zh';
-store.set('bsf-lang', LANG);
-applyStaticLang();
-SFX.click();
-if (G.scene === 'title') {
-if ($('backBtn')) showDex();
-else goTitle();
-} else if (G.scene === 'intro' && G.nextStage) {
-goStage(G.nextStage);
-} else if (G.scene === 'quiz' && !quiz.done) {
-renderQ(true);
-} else if (G.scene === 'result') {
-showResult(true);
-} else if (G.paused) {
-G.paused = false;
-togglePause();
-}
-}
-$('langHudBtn').addEventListener('click', () => { SFX.init(); toggleLang(); });
-/* -------------------------------------------------------------------
-知識卡（15 張，中英雙語）
-------------------------------------------------------------------- */
-const KNOW = [
-{
-id: 'sdg', icon: '🎯',
-title: { zh: 'SDG 12.3 廚餘減半', en: 'SDG 12.3: Halve Food Waste' },
-text: { zh: '2030 年前，把零售與消費端的「每人廚餘量」減半，並減少生產、供應鏈上的糧食損失。', en: 'By 2030, halve per capita global food waste at the retail and consumer levels and reduce food losses along supply chains.' },
-src: { zh: '簡報第 2 頁｜聯合國 SDG 12.3', en: 'Slide 2 | UN SDG 12.3' }
-},
-{
-id: 'global', icon: '🌏',
-title: { zh: '全球每年 10.5 億公噸', en: '1.05 Billion Tons Globally' },
-text: { zh: '2022 年全球廚餘約 10.5 億公噸，大約是消費者可取得食物的五分之一。', en: 'In 2022, global food waste reached ~1.05 billion metric tons—about one-fifth of all food available to consumers.' },
-src: { zh: '簡報第 3 頁｜UNEP 2024', en: 'Slide 3 | UNEP 2024' }
-},
-{
-id: 'person', icon: '🧍',
-title: { zh: '每人每年 132 公斤', en: '132 kg Per Person Yearly' },
-text: { zh: '全球平均每人每年產生 132 公斤廚餘，其中 79 公斤來自家庭。', en: 'On average, each person wastes 132 kg of food per year globally, with 79 kg coming from households.' },
-src: { zh: '簡報第 3 頁｜UNEP 2024', en: 'Slide 3 | UNEP 2024' }
-},
-{
-id: 'home', icon: '🏠',
-title: { zh: '最多廚餘來自家裡', en: 'Households Waste the Most' },
-text: { zh: '全球廚餘來源：家庭 60%、餐飲 28%、零售 12%。', en: 'Global food waste sources: Households 60%, Food Service 28%, Retail 12%.' },
-src: { zh: '簡報第 3 頁｜UNEP 2024', en: 'Slide 3 | UNEP 2024' }
-},
-{
-id: 'ghg', icon: '✈️',
-title: { zh: '比航空業還多', en: '5× More Emissions Than Aviation' },
-text: { zh: '糧食損失與浪費約占全球溫室氣體排放的 8–10%，差不多是航空業的 5 倍。', en: 'Food loss and waste account for 8–10% of global greenhouse gas emissions—nearly 5 times that of aviation.' },
-src: { zh: '簡報第 4 頁｜UNFCCC', en: 'Slide 4 | UNFCCC' }
-},
-{
-id: 'burn', icon: '🔥',
-title: { zh: '為什麼不能直接燒？', en: 'Why Not Landfill or Incinerate?' },
-text: { zh: '廚餘掩埋會厭氧分解產生甲烷；送焚化爐則因油脂、水分高，會燃燒不完全、傷害爐具。', en: 'Landfilling releases methane; incineration suffers from high oil and water content, causing incomplete burning and furnace damage.' },
-src: { zh: '簡報第 4 頁', en: 'Slide 4' }
-},
-{
-id: 'taiwan', icon: '🇹🇼',
-title: { zh: '台灣每天 2,115 公噸', en: 'Taiwan: 2,115 Tons Daily' },
-text: { zh: '113 年全國廚餘約 77.2 萬公噸，平均每天約 2,115 公噸。', en: 'In 2024, Taiwan generated ~772,000 metric tons of food waste—averaging ~2,115 tons every day.' },
-src: { zh: '簡報第 5 頁｜中央社', en: 'Slide 5 | CNA' }
-},
-{
-id: 'pig', icon: '🐷',
-title: { zh: '豬不能吃了', en: 'Banned from Pig Feed' },
-text: { zh: '非洲豬瘟後多縣市禁止廚餘養豬，有一段時間全台每日廚餘只有 44% 再利用。', en: 'Due to African Swine Fever, many counties banned feeding scraps to pigs, leaving only 44% of daily food waste recycled at one point.' },
-src: { zh: '簡報第 5 頁', en: 'Slide 5' }
-},
-{
-id: 'korea', icon: '🇰🇷',
-title: { zh: '韓國：丟多少付多少', en: 'South Korea: Pay-As-You-Throw' },
-text: { zh: '韓國廚餘按重量收費，回收率從約 2% 提升到 95% 以上。', en: 'South Korea charges food waste disposal by weight, boosting its recycling rate from ~2% to over 95%.' },
-src: { zh: '簡報第 6 頁', en: 'Slide 6' }
-},
-{
-id: 'prep', icon: '🔪',
-title: { zh: '前處理很重要', en: 'Pre-treatment Is Crucial' },
-text: { zh: '台灣熟廚餘油、鹽高，要先破碎、調整水分，黑水虻幼蟲才好取食。', en: 'Taiwanese cooked scraps are high in oil and salt, requiring shredding and moisture balancing before larvae can feed.' },
-src: { zh: '簡報第 8 頁', en: 'Slide 8' }
-},
-{
-id: 'who', icon: '🪰',
-title: { zh: '黑水虻是誰？', en: 'Who Is the Black Soldier Fly?' },
-text: { zh: '雙翅目水虻科的腐食性昆蟲，幼蟲吃廚餘、動物糞便等有機物。', en: 'A saprophagous fly (Stratiomyidae) whose larvae voraciously consume food scraps, manure, and organic matter.' },
-src: { zh: '簡報第 8 頁｜上下游', en: 'Slide 8 | News&Market' }
-},
-{
-id: 'care', icon: '🌡️',
-title: { zh: '需要細心照顧', en: 'Careful Management Needed' },
-text: { zh: '黑水虻處理廚餘，需要有經驗的人控管溫度、濕度和餵食量。', en: 'Effective Black Soldier Fly composting requires skilled management of temperature, humidity, and feeding rates.' },
-src: { zh: '簡報第 7、8 頁｜公視', en: 'Slides 7–8 | PTS' }
-},
-{
-id: 'carbon', icon: '🌿',
-title: { zh: '減碳約一半', en: 'Cuts Emissions by ~50%' },
-text: { zh: '黑水虻處理廚餘，溫室氣體排放比傳統堆肥少約一半。', en: 'Treating food waste with Black Soldier Fly larvae cuts greenhouse gas emissions by about half compared to traditional composting.' },
-src: { zh: '簡報第 8 頁｜Eawag', en: 'Slide 8 | Eawag' }
-},
-{
-id: 'loop', icon: '♻️',
-title: { zh: '產出全部再利用', en: '100% Circular Outputs' },
-text: { zh: '蟲體可做動物飼料、生質油；蟲糞是有機肥料，回到農田。', en: 'Larvae become high-protein animal feed and bio-oil; larval frass returns to farms as organic fertilizer.' },
-src: { zh: '簡報第 8 頁', en: 'Slide 8' }
-},
-{
-id: 'chiayi', icon: '🏭',
-title: { zh: '嘉義縣全循環中心', en: 'Chiayi Circular Center' },
-text: { zh: '每天至少處理 1.5 噸廚餘，估計每年減碳 212.4 噸。', en: 'Processes at least 1.5 tons of food waste daily, reducing an estimated 212.4 tons of CO₂e per year.' },
-src: { zh: '簡報第 8 頁｜TVBS', en: 'Slide 8 | TVBS' }
-},
-];
-const KMAP = Object.fromEntries(KNOW.map(k => [k.id, k]));
-// 問答題（中英雙語）
-const QUIZ = [
-{
-k: 'loop',
-q: { zh: '黑水虻吃完廚餘後，牠的「蟲糞」可以做成什麼？', en: 'After Black Soldier Flies eat food waste, what can their frass (droppings) become?' },
-a: { zh: ['有機肥料', '塑膠原料', '飲用水'], en: ['Organic fertilizer', 'Plastic raw material', 'Drinking water'] }
-},
-{
-k: 'carbon',
-q: { zh: '黑水虻處理廚餘，溫室氣體排放和傳統堆肥比起來？', en: 'How do Black Soldier Fly composting emissions compare to traditional composting?' },
-a: { zh: ['少約一半', '多一倍', '完全一樣'], en: ['About half as much', 'Twice as much', 'Exactly the same'] }
-},
-{
-k: 'sdg',
-q: { zh: 'SDG 12.3 希望 2030 年前，每人廚餘量變成怎樣？', en: 'What is the UN SDG 12.3 goal for per capita food waste by 2030?' },
-a: { zh: ['減半', '減少 10%', '增加一倍'], en: ['Cut in half (50%)', 'Reduced by 10%', 'Doubled'] }
-},
-{
-k: 'taiwan',
-q: { zh: '台灣平均每天產生多少廚餘？', en: 'How much food waste does Taiwan generate per day on average?' },
-a: { zh: ['約 2,115 公噸', '約 72 公噸', '約 21 公噸'], en: ['~2,115 metric tons', '~72 metric tons', '~21 metric tons'] }
-},
-{
-k: 'ghg',
-q: { zh: '糧食損失與浪費約占全球溫室氣體排放的多少？', en: 'What share of global greenhouse gas emissions comes from food loss and waste?' },
-a: { zh: ['8–10%', '約 1%', '超過 50%'], en: ['8–10%', 'About 1%', 'Over 50%'] }
-},
-{
-k: 'home',
-q: { zh: '全球廚餘最大的來源是哪裡？', en: 'What is the largest source of global food waste?' },
-a: { zh: ['家庭', '零售', '餐飲'], en: ['Households (60%)', 'Retail (12%)', 'Food service (28%)'] }
-},
-{
-k: 'prep',
-q: { zh: '台灣熟廚餘為什麼要先「前處理」？', en: 'Why must cooked food waste undergo pre-treatment first?' },
-a: { zh: ['油、鹽高，要破碎並調整水分', '顏色太深', '太乾太硬'], en: ['High oil/salt; needs shredding & moisture balance', 'Color is too dark', 'Too dry and hard'] }
-},
-{
-k: 'korea',
-q: { zh: '韓國靠什麼方法，讓廚餘回收率升到 95% 以上？', en: 'How did South Korea raise its food waste recycling rate to over 95%?' },
-a: { zh: ['按重量收費', '全部焚化', '禁止煮飯'], en: ['Weight-based disposal fees', 'Incinerating everything', 'Banning home cooking'] }
-},
-{
-k: 'burn',
-q: { zh: '廚餘送進焚化爐，會遇到什麼問題？', en: 'What problem occurs when food waste is sent to incinerators?' },
-a: { zh: ['油脂、水分高，燃燒不完全', '燒得太快', '會變成肥料'], en: ['High oil & water cause incomplete burning', 'Burns too quickly', 'Turns into fertilizer'] }
-},
-];
-/* -------------------------------------------------------------------
-遊戲狀態 / Game State
-------------------------------------------------------------------- */
-const G = {
-scene: 'title', nextStage: null, paused: false, counting: false, time: 0,
-score: 0, hearts: 3, kg: 0, eaten: 0, golden: 0, hits: 0,
-combo: 0, maxCombo: 0, lastEat: -9,
-stage: { prep: 0, feed: 0, sort: 0, quiz: 0 },
-sortRight: 0, sortTotal: 0, quizRight: 0,
-cards: new Set(), fresh: [], gameOver: false, shake: 0,
-};
-function resetGame() {
-Object.assign(G, {
-paused: false, counting: false, score: 0, hearts: 3, kg: 0, eaten: 0, golden: 0, hits: 0,
-combo: 0, maxCombo: 0, lastEat: -9, stage: { prep: 0, feed: 0, sort: 0, quiz: 0 },
-sortRight: 0, sortTotal: 0, quizRight: 0, cards: new Set(), fresh: [], gameOver: false, shake: 0,
-});
-updateHUD();
-}
-const PLAY_SCENES = ['prep', 'feed', 'sort', 'quiz'];
-/* -------------------------------------------------------------------
-版面與背景 / Layout & Background
-------------------------------------------------------------------- */
-let W = 0, H = 0, DPR = 1, U = 1;
-let ARENA = { x: 0, y: 0, w: 0, h: 0 };
-let bg = null;
-function layout() {
-DPR = Math.min(window.devicePixelRatio || 1, 3);
-W = window.innerWidth; H = window.innerHeight;
-cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-cv.style.width = W + 'px'; cv.style.height = H + 'px';
-ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-U = clamp(Math.min(W, H) / 640, 0.62, 1.3);
-const top = W < 600 ? 74 : 80, bottom = W < 600 ? 112 : 108;
-ARENA = { x: 12, y: top, w: W - 24, h: Math.max(200, H - top - bottom) };
-buildBg();
-EMO.clear();
-}
-let bgLight = null;
-function paintSoil(light) {
-const c = document.createElement('canvas');
-c.width = Math.max(1, Math.round(W * DPR)); c.height = Math.max(1, Math.round(H * DPR));
-const g = c.getContext('2d');
-g.scale(DPR, DPR);
-const gr = g.createRadialGradient(W / 2, H / 2, 30, W / 2, H / 2, Math.max(W, H) * 0.75);
-if (light) { gr.addColorStop(0, '#c9a57c'); gr.addColorStop(1, '#a07b55'); }
-else { gr.addColorStop(0, '#5a3f2c'); gr.addColorStop(1, '#22160d'); }
-g.fillStyle = gr; g.fillRect(0, 0, W, H);
-const n = Math.floor((W * H) / 70);
-const soil = light
-? ['#b38d65', '#d4b48c', '#a5805a', '#c19b72', '#957049', '#ddc19d']
-: ['#3b2a1c', '#6b4c35', '#4a3424', '#7a5a3f', '#2e2015', '#83654a'];
-for (let i = 0; i < n; i++) {
-g.globalAlpha = rand(0.3, light ? 0.7 : 0.85); g.fillStyle = pick(soil);
-const r = rand(0.7, 3);
-g.beginPath(); g.ellipse(rand(0, W), rand(0, H), r, r * rand(0.5, 1), rand(0, 3), 0, TAU); g.fill();
-}
-for (let i = 0; i < n / 22; i++) {
-g.save(); g.translate(rand(0, W), rand(0, H)); g.rotate(rand(0, Math.PI));
-g.globalAlpha = rand(0.4, 0.8);
-g.fillStyle = light ? pick(['#e8d2ab', '#dcc196', '#f0dfbf', '#c9a978']) : pick(['#b8925f', '#a07a4a', '#c9a46e', '#8f6a3e']);
-g.fillRect(-rand(4, 10), -1.5, rand(8, 22), rand(2, 4)); g.restore();
-}
-for (let i = 0; i < n / 80; i++) {
-g.save(); g.translate(rand(0, W), rand(0, H)); g.rotate(rand(0, Math.PI));
-g.globalAlpha = rand(0.35, 0.7); g.fillStyle = pick(light ? ['#7f9a45', '#93a852', '#6d8a3a'] : ['#5d7a2e', '#7a8f3a', '#4b6a26']);
-g.beginPath(); g.ellipse(0, 0, rand(4, 9), rand(2, 4), 0, 0, TAU); g.fill(); g.restore();
-}
-g.globalAlpha = 1;
-const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.78);
-vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, light ? 'rgba(60,35,10,0.28)' : 'rgba(0,0,0,0.55)');
-g.fillStyle = vg; g.fillRect(0, 0, W, H);
-return c;
-}
-function buildBg() { bg = paintSoil(false); bgLight = paintSoil(true); }
-function drawBg(light) { ctx.drawImage(light ? bgLight : bg, 0, 0, W, H); }
-function drawBinFrame() {
-ctx.save();
-ctx.lineJoin = 'round';
-ctx.strokeStyle = '#7b4f27'; ctx.lineWidth = 12;
-roundRect(ARENA.x - 6, ARENA.y - 6, ARENA.w + 12, ARENA.h + 12, 18); ctx.stroke();
-ctx.strokeStyle = '#a4703d'; ctx.lineWidth = 4;
-roundRect(ARENA.x - 8, ARENA.y - 8, ARENA.w + 16, ARENA.h + 16, 20); ctx.stroke();
-ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 3;
-roundRect(ARENA.x + 1, ARENA.y + 1, ARENA.w - 2, ARENA.h - 2, 13); ctx.stroke();
-ctx.restore();
-}
-/* -------------------------------------------------------------------
-Emoji 快取 / Emoji Cache
-------------------------------------------------------------------- */
-const EMO = new Map();
-function emojiImg(ch, size) {
-size = Math.max(8, Math.round(size / 2) * 2);
-const key = ch + '|' + size;
-let c = EMO.get(key);
-if (!c) {
-c = document.createElement('canvas');
-const s = Math.ceil(size * 1.3 * DPR);
-c.width = c.height = s;
-const g = c.getContext('2d');
-g.textAlign = 'center'; g.textBaseline = 'middle';
-g.font = ${size * DPR}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
-g.fillText(ch, s / 2, s / 2 + size * DPR * 0.07);
-EMO.set(key, c);
-}
-return c;
-}
-function drawEmoji(ch, x, y, size, alpha = 1, rot = 0) {
-if (size < 2 || alpha <= 0) return;
-const c = emojiImg(ch, size), s = size * 1.3;
-ctx.save();
-ctx.globalAlpha = alpha;
-ctx.translate(x, y);
-if (rot) ctx.rotate(rot);
-ctx.drawImage(c, -s / 2, -s / 2, s, s);
-ctx.restore();
-}
-/* -------------------------------------------------------------------
-版面與背景 / Layout & Background
-------------------------------------------------------------------- */
-let W = 0, H = 0, DPR = 1, U = 1;
-let ARENA = { x: 0, y: 0, w: 0, h: 0 };
-let bg = null;
-function layout() {
-DPR = Math.min(window.devicePixelRatio || 1, 3);
-W = window.innerWidth; H = window.innerHeight;
-cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-cv.style.width = W + 'px'; cv.style.height = H + 'px';
-ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-U = clamp(Math.min(W, H) / 640, 0.62, 1.3);
-const top = W < 600 ? 74 : 80, bottom = W < 600 ? 112 : 108;
-ARENA = { x: 12, y: top, w: W - 24, h: Math.max(200, H - top - bottom) };
-buildBg();
-EMO.clear();
-}
-let bgLight = null;
-function paintSoil(light) {
-const c = document.createElement('canvas');
-c.width = Math.max(1, Math.round(W * DPR)); c.height = Math.max(1, Math.round(H * DPR));
-const g = c.getContext('2d');
-g.scale(DPR, DPR);
-const gr = g.createRadialGradient(W / 2, H / 2, 30, W / 2, H / 2, Math.max(W, H) * 0.75);
-if (light) { gr.addColorStop(0, '#c9a57c'); gr.addColorStop(1, '#a07b55'); }
-else { gr.addColorStop(0, '#5a3f2c'); gr.addColorStop(1, '#22160d'); }
-g.fillStyle = gr; g.fillRect(0, 0, W, H);
-const n = Math.floor((W * H) / 70);
-const soil = light
-? ['#b38d65', '#d4b48c', '#a5805a', '#c19b72', '#957049', '#ddc19d']
-: ['#3b2a1c', '#6b4c35', '#4a3424', '#7a5a3f', '#2e2015', '#83654a'];
-for (let i = 0; i < n; i++) {
-g.globalAlpha = rand(0.3, light ? 0.7 : 0.85); g.fillStyle = pick(soil);
-const r = rand(0.7, 3);
-g.beginPath(); g.ellipse(rand(0, W), rand(0, H), r, r * rand(0.5, 1), rand(0, 3), 0, TAU); g.fill();
-}
-for (let i = 0; i < n / 22; i++) {
-g.save(); g.translate(rand(0, W), rand(0, H)); g.rotate(rand(0, Math.PI));
-g.globalAlpha = rand(0.4, 0.8);
-g.fillStyle = light ? pick(['#e8d2ab', '#dcc196', '#f0dfbf', '#c9a978']) : pick(['#b8925f', '#a07a4a', '#c9a46e', '#8f6a3e']);
-g.fillRect(-rand(4, 10), -1.5, rand(8, 22), rand(2, 4)); g.restore();
-}
-for (let i = 0; i < n / 80; i++) {
-g.save(); g.translate(rand(0, W), rand(0, H)); g.rotate(rand(0, Math.PI));
-g.globalAlpha = rand(0.35, 0.7); g.fillStyle = pick(light ? ['#7f9a45', '#93a852', '#6d8a3a'] : ['#5d7a2e', '#7a8f3a', '#4b6a26']);
-g.beginPath(); g.ellipse(0, 0, rand(4, 9), rand(2, 4), 0, 0, TAU); g.fill(); g.restore();
-}
-g.globalAlpha = 1;
-const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.78);
-vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, light ? 'rgba(60,35,10,0.28)' : 'rgba(0,0,0,0.55)');
-g.fillStyle = vg; g.fillRect(0, 0, W, H);
-return c;
-}
-function buildBg() { bg = paintSoil(false); bgLight = paintSoil(true); }
-function drawBg(light) { ctx.drawImage(light ? bgLight : bg, 0, 0, W, H); }
-function roundRect(x, y, w, h, r) {
-ctx.beginPath();
-ctx.moveTo(x + r, y);
-ctx.lineTo(x + w - r, y);
-ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-ctx.lineTo(x + w, y + h - r);
-ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-ctx.lineTo(x + r, y + h);
-ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-ctx.lineTo(x, y + r);
-ctx.quadraticCurveTo(x, y, x + r, y);
-ctx.closePath();
-}
-function label(text, x, y, size, color = '#1f2a22', bold = true) {
-ctx.save();
-ctx.font = ${bold ? '900' : '700'} ${size}px "Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
-ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-ctx.lineWidth = Math.max(2, size * 0.12); ctx.strokeStyle = 'rgba(0,0,0,0.55)';
-ctx.strokeText(text, x, y);
-ctx.fillStyle = color; ctx.fillText(text, x, y);
-ctx.restore();
-}
-function drawBinFrame() {
-ctx.save();
-ctx.lineJoin = 'round';
-ctx.strokeStyle = '#7b4f27'; ctx.lineWidth = 12;
-roundRect(ARENA.x - 6, ARENA.y - 6, ARENA.w + 12, ARENA.h + 12, 18); ctx.stroke();
-ctx.strokeStyle = '#a4703d'; ctx.lineWidth = 4;
-roundRect(ARENA.x - 8, ARENA.y - 8, ARENA.w + 16, ARENA.h + 16, 20); ctx.stroke();
-ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 3;
-roundRect(ARENA.x + 1, ARENA.y + 1, ARENA.w - 2, ARENA.h - 2, 13); ctx.stroke();
-ctx.restore();
-}
-/* -------------------------------------------------------------------
-Emoji 快取 / Emoji Cache
-------------------------------------------------------------------- */
-const EMO = new Map();
-function emojiImg(ch, size) {
-size = Math.max(8, Math.round(size / 2) * 2);
-const key = ch + '|' + size;
-let c = EMO.get(key);
-if (!c) {
-c = document.createElement('canvas');
-const s = Math.ceil(size * 1.3 * DPR);
-c.width = c.height = s;
-const g = c.getContext('2d');
-g.textAlign = 'center'; g.textBaseline = 'middle';
-g.font = ${size * DPR}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
-g.fillText(ch, s / 2, s / 2 + size * DPR * 0.07);
-EMO.set(key, c);
-}
-return c;
-}
-function drawEmoji(ch, x, y, size, alpha = 1, rot = 0) {
-if (size < 2 || alpha <= 0) return;
-const c = emojiImg(ch, size), s = size * 1.3;
-ctx.save();
-ctx.globalAlpha = alpha;
-ctx.translate(x, y);
-if (rot) ctx.rotate(rot);
-ctx.drawImage(c, -s / 2, -s / 2, s, s);
-ctx.restore();
-}
-/* -------------------------------------------------------------------
-音效 / Sound Effects
-------------------------------------------------------------------- */
-const SFX = {
-ctx: null, on: store.get('bsf-sound', true), master: null,
-init() {
-if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
-const A = window.AudioContext || window.webkitAudioContext;
-if (!A) return;
-this.ctx = new A();
-this.master = this.ctx.createGain(); this.master.gain.value = 0.9;
-const comp = this.ctx.createDynamicsCompressor();
-this.master.connect(comp); comp.connect(this.ctx.destination);
-},
-tone(f, dur = 0.12, type = 'sine', vol = 0.13, f2 = null, delay = 0) {
-if (!this.on || !this.ctx) return;
-const t = this.ctx.currentTime + delay;
-const o = this.ctx.createOscillator(), g = this.ctx.createGain();
-o.type = type; o.frequency.setValueAtTime(f, t);
-if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
-g.gain.setValueAtTime(0.0001, t);
-g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
-g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-o.connect(g); g.connect(this.master);
-o.start(t); o.stop(t + dur + 0.03);
-},
-noise(dur = 0.3, vol = 0.15, freq = 1200, q = 1) {
-if (!this.on || !this.ctx) return;
-const c = this.ctx, n = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
-for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 1.5);
-const s = c.createBufferSource(), f = this.ctx.createBiquadFilter(), g = c.createGain();
-s.buffer = b; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q; g.gain.value = vol;
-s.connect(f); f.connect(g); g.connect(this.master); s.start();
-},
-eat(c) { const k = Math.min(c, 14); this.tone(360 + k * 42, 0.08, 'triangle', 0.12, 620 + k * 52); this.noise(0.05, 0.05, 2500, 2); },
-gold() { [660, 880, 1100, 1320, 1760].forEach((f, i) => this.tone(f, 0.14, 'triangle', 0.1, null, i * 0.06)); },
-heart() { [523, 784, 1046].forEach((f, i) => this.tone(f, 0.18, 'sine', 0.12, null, i * 0.08)); },
-bad() { this.tone(200, 0.32, 'sawtooth', 0.1, 70); this.noise(0.2, 0.12, 300); },
-vent() { this.noise(0.7, 0.2, 700, 0.6); },
-click() { this.tone(900, 0.04, 'square', 0.04); },
-crush() { this.noise(0.12, 0.22, 380); this.tone(140, 0.09, 'square', 0.06, 60); },
-good() { this.tone(660, 0.1, 'triangle', 0.12); this.tone(990, 0.16, 'triangle', 0.12, null, 0.08); },
-wrong() { this.tone(240, 0.22, 'square', 0.06, 150); },
-card() { [784, 988, 1175, 1568].forEach((f, i) => this.tone(f, 0.16, 'sine', 0.07, null, i * 0.07)); },
-tick() { this.tone(1200, 0.06, 'sine', 0.08); },
-goTone() { this.tone(1560, 0.25, 'triangle', 0.1); },
-win() { [523, 659, 784, 1046, 1318].forEach((f, i) => this.tone(f, 0.3, 'triangle', 0.1, null, i * 0.12)); },
-};
-/* -------------------------------------------------------------------
-特效 / Visual Effects
-------------------------------------------------------------------- */
-const particles = [], floaters = [];
-function burst(x, y, colors, n = 14, spd = 160, life = 0.7) {
-for (let i = 0; i < n && particles.length < 260; i++) {
-const a = rand(0, TAU), v = rand(0.3, 1) * spd * U;
-particles.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 0, life: rand(0.5, 1) * life, max: life, r: rand(1.8, 4.5) * U, c: pick(colors) });
-}
-}
-function floatText(x, y, text, color = '#fff', size = 22) {
-floaters.push({ x, y, text, color, size: size * U, life: 1.2, max: 1.2 });
-}
-function updateFx(dt) {
-for (let i = particles.length - 1; i >= 0; i--) {
-const p = particles[i];
-p.vy += p.g * dt;
-p.x += p.vx * dt; p.y += p.vy * dt;
-const f = Math.pow(0.04, dt);
-p.vx *= f; p.vy *= f; p.life -= dt;
-if (p.life <= 0) particles.splice(i, 1);
-}
-for (let i = floaters.length - 1; i >= 0; i--) {
-const f = floaters[i];
-f.y -= 42 * U * dt; f.life -= dt;
-if (f.life <= 0) floaters.splice(i, 1);
-}
-G.shake = Math.max(0, G.shake - dt * 28);
-}
-function drawFx() {
-for (const p of particles) {
-ctx.globalAlpha = clamp(p.life / p.max, 0, 1);
-ctx.fillStyle = p.c;
-ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.fill();
-}
-ctx.globalAlpha = 1;
-ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-for (const f of floaters) {
-const t = 1 - f.life / f.max;
-ctx.globalAlpha = clamp(f.life / 0.4, 0, 1);
-const s = f.size * (t < 0.15 ? 0.7 + t * 2 : 1);
-ctx.font = 900 ${s}px "Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
-ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,0.65)';
-ctx.strokeText(f.text, f.x, f.y);
-ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y);
-}
-ctx.globalAlpha = 1;
-}
-/* -------------------------------------------------------------------
-介面 / UI Helpers
-------------------------------------------------------------------- */
-function toast(html, cls = '', ms = 2400) {
-const t = $('toast');
-t.innerHTML = html;
-t.className = 'show ' + cls;
-clearTimeout(toast._t);
-toast._t = setTimeout(() => { t.className = cls; }, ms);
-}
-let badgeT = 0;
-function unlock(id, silent) {
-if (!KMAP[id] || G.cards.has(id)) return;
-G.cards.add(id);
-const all = new Set(store.get('bsf-cards', []));
-all.add(id);
-store.set('bsf-cards', [...all]);
-if (silent) return;
-G.fresh.push(id);
-SFX.card();
-const b = $('kbadge');
-b.textContent = T().kbadge(G.cards.size, KNOW.length);
-b.classList.add('show');
-clearTimeout(badgeT);
-badgeT = setTimeout(() => b.classList.remove('show'), 1800);
-}
-function freshCardsHtml() {
-if (!G.fresh.length) return '';
-const html = <div class="ktitle">${T().freshCardsTitle(G.fresh.length)}</div> <div class="kgrid">${G.fresh.map(id => { const k = KMAP[id]; return ${k.icon} \({k.title[LANG]}</b>\){k.text[LANG]}${k.src[LANG]}; }).join('')}</div>;
-G.fresh = [];
-return html;
-}
-function clearCards() { G.fresh = []; clearTimeout(badgeT); $('kbadge').classList.remove('show'); }
-function showPanel(html, withLangBtn = true) {
-const langSwitch = withLangBtn ? <button class="card-lang-btn" id="panelLangBtn">${LANG === 'zh' ? '🌐 EN' : '🌐 中文'}</button> : '';
-$('panel').innerHTML = <div class="card">${langSwitch}${html}</div>;
-if (withLangBtn && ('panelLangBtn')) {('panelLangBtn').onclick = () => { SFX.init(); toggleLang(); };
-}
-}
-function hidePanel() { $('panel').innerHTML = ''; }
-function showUI(id) { ['prepUI', 'feedUI', 'sortUI', 'quizUI'].forEach(x => $(x).classList.toggle('hidden', x !== id)); }
-function setTimebar(frac, text) {
-const tb = $('timebar');
-if (frac == null) { tb.classList.add('hidden'); return; }
-tb.classList.remove('hidden');
-$('timefill').style.width = clamp(frac, 0, 1) * 100 + '%';
-\(('timefill').classList.toggle('low', frac < 0.25);\)('timetext').textContent = text || '';
-}
-function comboMult() { return Math.min(4, 1 + Math.floor(G.combo / 5)); }
-let lastShownScore = 0;
-function updateHUD() {
-const s = Math.round(G.score);
-const el = $('score');
-el.textContent = s;
-if (s !== lastShownScore) { el.classList.add('bump'); setTimeout(() => el.classList.remove('bump'), 150); lastShownScore = s; }
-$('hearts').textContent = G.hearts > 0 ? '❤️'.repeat(G.hearts) + '🤍'.repeat(Math.max(0, 3 - G.hearts)) : '💔';
-const m = comboMult();
-$('combo').textContent = m > 1 ? ×${m} : '';
-$('muteBtn').textContent = SFX.on ? '🔊' : '🔇';
-}
-function addScore(n) {
-G.score = Math.max(0, G.score + n);
-if (G.stage[G.scene] !== undefined) G.stage[G.scene] += n;
-updateHUD();
-}
-/* -------------------------------------------------------------------
-輸入 / Controls
-------------------------------------------------------------------- */
-const keys = new Set();
-const ptr = { active: false, id: null, x: 0, y: 0, type: 'mouse', lastMove: -1e9, used: false };
-addEventListener('keydown', e => {
-const k = e.key.toLowerCase();
-keys.add(k);
-if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) e.preventDefault();
-if (e.repeat) return;
-if (k === 'escape' || k === 'p') { togglePause(); return; }
-if (k === 'enter') { const b = document.querySelector('#panel .go'); if (b) { b.click(); return; } }
-if (G.paused || G.counting) return;
-const sc = scenes[G.scene];
-if (sc && sc.key) sc.key(k);
-});
-addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
-addEventListener('blur', () => keys.clear());
-cv.addEventListener('pointerdown', e => {
-SFX.init();
-ptr.active = true; ptr.id = e.pointerId; ptr.type = e.pointerType;
-ptr.x = e.clientX; ptr.y = e.clientY; ptr.lastMove = performance.now(); ptr.used = true;
-try { cv.setPointerCapture(e.pointerId); } catch (_) { }
-});
-cv.addEventListener('pointermove', e => {
-if (ptr.active && e.pointerId !== ptr.id) return;
-ptr.x = e.clientX; ptr.y = e.clientY; ptr.lastMove = performance.now();
-if (!ptr.active) ptr.type = e.pointerType;
-if (e.pointerType === 'mouse') ptr.used = true;
-});
-const ptrUp = e => { if (e.pointerId === ptr.id) { ptr.active = false; ptr.id = null; } };
-cv.addEventListener('pointerup', ptrUp);
-cv.addEventListener('pointercancel', ptrUp);
-cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') ptr.lastMove = -1e9; });
-function bindBtn(id, fn) {
-$(id).addEventListener('pointerdown', e => { e.preventDefault(); SFX.init(); if (!G.paused && !G.counting) fn(); });
-}
-\(('muteBtn').addEventListener('click', () => { SFX.init(); SFX.on = !SFX.on; store.set('bsf-sound', SFX.on); updateHUD(); });\)('pauseBtn').addEventListener('click', () => togglePause());
-document.addEventListener('visibilitychange', () => { if (document.hidden && !G.paused && PLAY_SCENES.includes(G.scene)) togglePause(); });
-function togglePause() {
-if (!PLAY_SCENES.includes(G.scene)) return;
-if (G.paused) {
-G.paused = false; hidePanel(); $('pauseBtn').textContent = '⏸';
-return;
-}
-const t = T();
-G.paused = true; $('pauseBtn').textContent = '▶';
-showPanel(<div class="icon">⏸</div><h2>${t.pauseTitle}</h2> <div class="sub">${t.pauseSub(Math.round(G.score), G.cards.size, KNOW.length)}</div> <div class="btns"><button class="go" id="resumeBtn">${t.resumeBtn}</button><button class="ghost" id="homeBtn">${t.homeBtn}</button></div>);
-\(('resumeBtn').onclick = () => togglePause();\)('homeBtn').onclick = () => { G.paused = false; goTitle(); };
-}
-/* -------------------------------------------------------------------
-黑水虻幼蟲繪製 / Black Soldier Fly Larva Rendering
-------------------------------------------------------------------- */
-function makeLarva() { return { x: 0, y: 0, a: 0, v: 0, path: [], n: 8, inv: 0, chew: 0, swallow: -1, phase: 0 }; }
-const SEG = 11;
-function pushPath(o) {
-const last = o.path[0];
-if (!last) { o.path.unshift({ x: o.x, y: o.y }); return; }
-if (Math.hypot(o.x - last.x, o.y - last.y) >= 1.2) o.path.unshift({ x: o.x, y: o.y });
-const maxLen = (SEG + 3) * bodyW(o) * 1.2;
-let acc = 0;
-for (let i = 1; i < o.path.length; i++) {
-acc += Math.hypot(o.path[i].x - o.path[i - 1].x, o.path[i].y - o.path[i - 1].y);
-if (acc > maxLen) { o.path.length = i + 1; break; }
-}
-}
-function bodyW(o) { return (9.5 + Math.min(o.n, 34) * 0.24) * U; }
-function samplePathAt(path, targets) {
-const out = [];
-if (!path.length) return out;
-let acc = 0, k = 0;
-while (k < targets.length && targets[k] <= 0) { out.push({ x: path[0].x, y: path[0].y }); k++; }
-for (let i = 1; i < path.length && k < targets.length; i++) {
-const a = path[i - 1], b = path[i];
-const d = Math.hypot(b.x - a.x, b.y - a.y);
-while (k < targets.length && acc + d >= targets[k]) {
-const t = d ? (targets[k] - acc) / d : 0;
-out.push({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) });
-k++;
-}
-acc += d;
-}
-return out;
-}
-function segWidth(t) {
-if (t < 0.58) return 0.42 + 0.58 * Math.sin((t / 0.58) * Math.PI / 2);
-return 1 - 0.2 * Math.pow((t - 0.58) / 0.42, 2);
-}
-const SPECKS = Array.from({ length: SEG + 1 }, () => Array.from({ length: 5 }, () => [rand(-0.6, 0.6), rand(-0.75, 0.75), rand(0.05, 0.11)]));
+  const fb = document.getElementById('fallback');
+  if (fb) fb.remove();
+  const $ = id => document.getElementById(id);
+  const cv = $('game');
+  const ctx = cv.getContext('2d');
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const TAU = Math.PI * 2;
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (_) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) { /* 無痕模式等情況略過 */ } },
+  };
+  const vibrate = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (_) { /* 不支援就略過 */ } };
+
+  /* -------------------------------------------------------------------
+     知識卡（15 張，全部取自小組簡報）
+  ------------------------------------------------------------------- */
+  const KNOW = [
+    { id: 'sdg', icon: '🎯', title: 'SDG 12.3 廚餘減半', text: '2030 年前，把零售與消費端的「每人廚餘量」減半，並減少生產、供應鏈上的糧食損失。', src: '簡報第 2 頁｜聯合國 SDG 12.3' },
+    { id: 'global', icon: '🌏', title: '全球每年 10.5 億公噸', text: '2022 年全球廚餘約 10.5 億公噸，大約是消費者可取得食物的五分之一。', src: '簡報第 3 頁｜UNEP 2024' },
+    { id: 'person', icon: '🧍', title: '每人每年 132 公斤', text: '全球平均每人每年產生 132 公斤廚餘，其中 79 公斤來自家庭。', src: '簡報第 3 頁｜UNEP 2024' },
+    { id: 'home', icon: '🏠', title: '最多廚餘來自家裡', text: '全球廚餘來源：家庭 60%、餐飲 28%、零售 12%。', src: '簡報第 3 頁｜UNEP 2024' },
+    { id: 'ghg', icon: '✈️', title: '比航空業還多', text: '糧食損失與浪費約占全球溫室氣體排放的 8–10%，差不多是航空業的 5 倍。', src: '簡報第 4 頁｜UNFCCC' },
+    { id: 'burn', icon: '🔥', title: '為什麼不能直接燒？', text: '廚餘掩埋會厭氧分解產生甲烷；送焚化爐則因油脂、水分高，會燃燒不完全、傷害爐具。', src: '簡報第 4 頁' },
+    { id: 'taiwan', icon: '🇹🇼', title: '台灣每天 2,115 公噸', text: '113 年全國廚餘約 77.2 萬公噸，平均每天約 2,115 公噸。', src: '簡報第 5 頁｜中央社' },
+    { id: 'pig', icon: '🐷', title: '豬不能吃了', text: '非洲豬瘟後多縣市禁止廚餘養豬，有一段時間全台每日廚餘只有 44% 再利用。', src: '簡報第 5 頁' },
+    { id: 'korea', icon: '🇰🇷', title: '韓國：丟多少付多少', text: '韓國廚餘按重量收費，回收率從約 2% 提升到 95% 以上。', src: '簡報第 6 頁' },
+    { id: 'prep', icon: '🔪', title: '前處理很重要', text: '台灣熟廚餘油、鹽高，要先破碎、調整水分，黑水虻幼蟲才好取食。', src: '簡報第 8 頁' },
+    { id: 'who', icon: '🪰', title: '黑水虻是誰？', text: '雙翅目水虻科的腐食性昆蟲，幼蟲吃廚餘、動物糞便等有機物。', src: '簡報第 8 頁｜上下游' },
+    { id: 'care', icon: '🌡️', title: '需要細心照顧', text: '黑水虻處理廚餘，需要有經驗的人控管溫度、濕度和餵食量。', src: '簡報第 7、8 頁｜公視' },
+    { id: 'carbon', icon: '🌿', title: '減碳約一半', text: '黑水虻處理廚餘，溫室氣體排放比傳統堆肥少約一半。', src: '簡報第 8 頁｜Eawag' },
+    { id: 'loop', icon: '♻️', title: '產出全部再利用', text: '蟲體可做動物飼料、生質油；蟲糞是有機肥料，回到農田。', src: '簡報第 8 頁' },
+    { id: 'chiayi', icon: '🏭', title: '嘉義縣全循環中心', text: '每天至少處理 1.5 噸廚餘，估計每年減碳 212.4 噸。', src: '簡報第 8 頁｜TVBS' },
+  ];
+  const KMAP = Object.fromEntries(KNOW.map(k => [k.id, k]));
+
+  // 問答題（每題連結一張知識卡，答對就解鎖）
+  const QUIZ = [
+    { k: 'loop', q: '黑水虻吃完廚餘後，牠的「蟲糞」可以做成什麼？', a: ['有機肥料', '塑膠原料', '飲用水'] },
+    { k: 'carbon', q: '黑水虻處理廚餘，溫室氣體排放和傳統堆肥比起來？', a: ['少約一半', '多一倍', '完全一樣'] },
+    { k: 'sdg', q: 'SDG 12.3 希望 2030 年前，每人廚餘量變成怎樣？', a: ['減半', '減少 10%', '增加一倍'] },
+    { k: 'taiwan', q: '台灣平均每天產生多少廚餘？', a: ['約 2,115 公噸', '約 72 公噸', '約 21 公噸'] },
+    { k: 'ghg', q: '糧食損失與浪費約占全球溫室氣體排放的多少？', a: ['8–10%', '約 1%', '超過 50%'] },
+    { k: 'home', q: '全球廚餘最大的來源是哪裡？', a: ['家庭', '零售', '餐飲'] },
+    { k: 'prep', q: '台灣熟廚餘為什麼要先「前處理」？', a: ['油、鹽高，要破碎並調整水分', '顏色太深', '太乾太硬'] },
+    { k: 'korea', q: '韓國靠什麼方法，讓廚餘回收率升到 95% 以上？', a: ['按重量收費', '全部焚化', '禁止煮飯'] },
+    { k: 'burn', q: '廚餘送進焚化爐，會遇到什麼問題？', a: ['油脂、水分高，燃燒不完全', '燒得太快', '會變成肥料'] },
+  ];
+
+  /* -------------------------------------------------------------------
+     遊戲狀態
+  ------------------------------------------------------------------- */
+  const G = {
+    scene: 'title', paused: false, counting: false, time: 0,
+    score: 0, hearts: 3, kg: 0, eaten: 0, golden: 0, hits: 0,
+    combo: 0, maxCombo: 0, lastEat: -9,
+    stage: { prep: 0, feed: 0, sort: 0, quiz: 0 },
+    sortRight: 0, sortTotal: 0, quizRight: 0,
+    cards: new Set(), fresh: [], gameOver: false, shake: 0,
+  };
+  function resetGame() {
+    Object.assign(G, {
+      paused: false, counting: false, score: 0, hearts: 3, kg: 0, eaten: 0, golden: 0, hits: 0,
+      combo: 0, maxCombo: 0, lastEat: -9, stage: { prep: 0, feed: 0, sort: 0, quiz: 0 },
+      sortRight: 0, sortTotal: 0, quizRight: 0, cards: new Set(), fresh: [], gameOver: false, shake: 0,
+    });
+    updateHUD();
+  }
+  const PLAY_SCENES = ['prep', 'feed', 'sort', 'quiz'];
+
+  /* -------------------------------------------------------------------
+     版面與背景
+  ------------------------------------------------------------------- */
+  let W = 0, H = 0, DPR = 1, U = 1;
+  let ARENA = { x: 0, y: 0, w: 0, h: 0 };
+  let bg = null;
+  function layout() {
+    DPR = Math.min(window.devicePixelRatio || 1, 3); // iPhone 是 3 倍螢幕，畫布要跟上才不會糊
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    U = clamp(Math.min(W, H) / 640, 0.62, 1.3);
+    const top = W < 600 ? 74 : 80, bottom = W < 600 ? 112 : 108;
+    ARENA = { x: 12, y: top, w: W - 24, h: Math.max(200, H - top - bottom) };
+    buildBg();
+    EMO.clear();
+  }
+  // 兩種土壤背景：一般畫面用深色；第 2 關用淺色，讓黑色幼蟲看得清楚
+  let bgLight = null;
+  function paintSoil(light) {
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(W * DPR)); c.height = Math.max(1, Math.round(H * DPR));
+    const g = c.getContext('2d');
+    g.scale(DPR, DPR);
+    const gr = g.createRadialGradient(W / 2, H / 2, 30, W / 2, H / 2, Math.max(W, H) * 0.75);
+    if (light) { gr.addColorStop(0, '#c9a57c'); gr.addColorStop(1, '#a07b55'); }
+    else { gr.addColorStop(0, '#5a3f2c'); gr.addColorStop(1, '#22160d'); }
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    const n = Math.floor((W * H) / 70);
+    const soil = light
+      ? ['#b38d65', '#d4b48c', '#a5805a', '#c19b72', '#957049', '#ddc19d']
+      : ['#3b2a1c', '#6b4c35', '#4a3424', '#7a5a3f', '#2e2015', '#83654a'];
+    for (let i = 0; i < n; i++) {
+      g.globalAlpha = rand(0.3, light ? 0.7 : 0.85); g.fillStyle = pick(soil);
+      const r = rand(0.7, 3);
+      g.beginPath(); g.ellipse(rand(0, W), rand(0, H), r, r * rand(0.5, 1), rand(0, 3), 0, TAU); g.fill();
+    }
+    for (let i = 0; i < n / 22; i++) {
+      g.save(); g.translate(rand(0, W), rand(0, H)); g.rotate(rand(0, Math.PI));
+      g.globalAlpha = rand(0.4, 0.8);
+      g.fillStyle = light ? pick(['#e8d2ab', '#dcc196', '#f0dfbf', '#c9a978']) : pick(['#b8925f', '#a07a4a', '#c9a46e', '#8f6a3e']);
+      g.fillRect(-rand(4, 10), -1.5, rand(8, 22), rand(2, 4)); g.restore();
+    }
+    for (let i = 0; i < n / 80; i++) {
+      g.save(); g.translate(rand(0, W), rand(0, H)); g.rotate(rand(0, Math.PI));
+      g.globalAlpha = rand(0.35, 0.7); g.fillStyle = pick(light ? ['#7f9a45', '#93a852', '#6d8a3a'] : ['#5d7a2e', '#7a8f3a', '#4b6a26']);
+      g.beginPath(); g.ellipse(0, 0, rand(4, 9), rand(2, 4), 0, 0, TAU); g.fill(); g.restore();
+    }
+    g.globalAlpha = 1;
+    const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.78);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, light ? 'rgba(60,35,10,0.28)' : 'rgba(0,0,0,0.55)');
+    g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    return c;
+  }
+  function buildBg() { bg = paintSoil(false); bgLight = paintSoil(true); }
+  function drawBg(light) { ctx.drawImage(light ? bgLight : bg, 0, 0, W, H); }
+  function drawBinFrame() {
+    ctx.save();
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#7b4f27'; ctx.lineWidth = 12;
+    roundRect(ARENA.x - 6, ARENA.y - 6, ARENA.w + 12, ARENA.h + 12, 18); ctx.stroke();
+    ctx.strokeStyle = '#a4703d'; ctx.lineWidth = 4;
+    roundRect(ARENA.x - 8, ARENA.y - 8, ARENA.w + 16, ARENA.h + 16, 20); ctx.stroke();
+    ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 3;
+    roundRect(ARENA.x + 1, ARENA.y + 1, ARENA.w - 2, ARENA.h - 2, 13); ctx.stroke();
+    ctx.restore();
+  }
+
+  /* -------------------------------------------------------------------
+     Emoji 快取
+  ------------------------------------------------------------------- */
+  const EMO = new Map();
+  function emojiImg(ch, size) {
+    size = Math.max(8, Math.round(size / 2) * 2);
+    const key = ch + '|' + size;
+    let c = EMO.get(key);
+    if (!c) {
+      c = document.createElement('canvas');
+      const s = Math.ceil(size * 1.3 * DPR);
+      c.width = c.height = s;
+      const g = c.getContext('2d');
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = `${size * DPR}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+      g.fillText(ch, s / 2, s / 2 + size * DPR * 0.07);
+      EMO.set(key, c);
+    }
+    return c;
+  }
+  function drawEmoji(ch, x, y, size, alpha = 1, rot = 0) {
+    if (size < 2 || alpha <= 0) return;
+    const c = emojiImg(ch, size), s = size * 1.3;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    if (rot) ctx.rotate(rot);
+    ctx.drawImage(c, -s / 2, -s / 2, s, s);
+    ctx.restore();
+  }
+
+  /* -------------------------------------------------------------------
+     音效
+  ------------------------------------------------------------------- */
+  const SFX = {
+    ctx: null, on: store.get('bsf-sound', true), master: null,
+    init() {
+      if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+      const A = window.AudioContext || window.webkitAudioContext;
+      if (!A) return;
+      this.ctx = new A();
+      this.master = this.ctx.createGain(); this.master.gain.value = 0.9;
+      const comp = this.ctx.createDynamicsCompressor();
+      this.master.connect(comp); comp.connect(this.ctx.destination);
+    },
+    tone(f, dur = 0.12, type = 'sine', vol = 0.13, f2 = null, delay = 0) {
+      if (!this.on || !this.ctx) return;
+      const t = this.ctx.currentTime + delay;
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, t);
+      if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(this.master);
+      o.start(t); o.stop(t + dur + 0.03);
+    },
+    noise(dur = 0.3, vol = 0.15, freq = 1200, q = 1) {
+      if (!this.on || !this.ctx) return;
+      const c = this.ctx, n = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 1.5);
+      const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+      s.buffer = b; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q; g.gain.value = vol;
+      s.connect(f); f.connect(g); g.connect(this.master); s.start();
+    },
+    eat(c) { const k = Math.min(c, 14); this.tone(360 + k * 42, 0.08, 'triangle', 0.12, 620 + k * 52); this.noise(0.05, 0.05, 2500, 2); },
+    gold() { [660, 880, 1100, 1320, 1760].forEach((f, i) => this.tone(f, 0.14, 'triangle', 0.1, null, i * 0.06)); },
+    heart() { [523, 784, 1046].forEach((f, i) => this.tone(f, 0.18, 'sine', 0.12, null, i * 0.08)); },
+    bad() { this.tone(200, 0.32, 'sawtooth', 0.1, 70); this.noise(0.2, 0.12, 300); },
+    vent() { this.noise(0.7, 0.2, 700, 0.6); },
+    click() { this.tone(900, 0.04, 'square', 0.04); },
+    crush() { this.noise(0.12, 0.22, 380); this.tone(140, 0.09, 'square', 0.06, 60); },
+    good() { this.tone(660, 0.1, 'triangle', 0.12); this.tone(990, 0.16, 'triangle', 0.12, null, 0.08); },
+    wrong() { this.tone(240, 0.22, 'square', 0.06, 150); },
+    card() { [784, 988, 1175, 1568].forEach((f, i) => this.tone(f, 0.16, 'sine', 0.07, null, i * 0.07)); },
+    tick() { this.tone(1200, 0.06, 'sine', 0.08); },
+    goTone() { this.tone(1560, 0.25, 'triangle', 0.1); },
+    win() { [523, 659, 784, 1046, 1318].forEach((f, i) => this.tone(f, 0.3, 'triangle', 0.1, null, i * 0.12)); },
+  };
+
+  /* -------------------------------------------------------------------
+     特效
+  ------------------------------------------------------------------- */
+  const particles = [], floaters = [];
+  function burst(x, y, colors, n = 14, spd = 160, life = 0.7) {
+    for (let i = 0; i < n && particles.length < 260; i++) {
+      const a = rand(0, TAU), v = rand(0.3, 1) * spd * U;
+      particles.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 0, life: rand(0.5, 1) * life, max: life, r: rand(1.8, 4.5) * U, c: pick(colors) });
+    }
+  }
+  function floatText(x, y, text, color = '#fff', size = 22) {
+    floaters.push({ x, y, text, color, size: size * U, life: 1.2, max: 1.2 });
+  }
+  function updateFx(dt) {
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.vy += p.g * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      const f = Math.pow(0.04, dt);
+      p.vx *= f; p.vy *= f; p.life -= dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+    for (let i = floaters.length - 1; i >= 0; i--) {
+      const f = floaters[i];
+      f.y -= 42 * U * dt; f.life -= dt;
+      if (f.life <= 0) floaters.splice(i, 1);
+    }
+    G.shake = Math.max(0, G.shake - dt * 28);
+  }
+  function drawFx() {
+    for (const p of particles) {
+      ctx.globalAlpha = clamp(p.life / p.max, 0, 1);
+      ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (const f of floaters) {
+      const t = 1 - f.life / f.max;
+      ctx.globalAlpha = clamp(f.life / 0.4, 0, 1);
+      const s = f.size * (t < 0.15 ? 0.7 + t * 2 : 1);
+      ctx.font = `900 ${s}px "Microsoft JhengHei","PingFang TC",sans-serif`;
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,0.65)';
+      ctx.strokeText(f.text, f.x, f.y);
+      ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* -------------------------------------------------------------------
+     介面
+  ------------------------------------------------------------------- */
+  function toast(html, cls = '', ms = 2400) {
+    const t = $('toast');
+    t.innerHTML = html;
+    t.className = 'show ' + cls;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => { t.className = cls; }, ms);
+  }
+  // 知識卡：遊戲進行中只顯示角落小徽章，不擋畫面；
+  // 完整卡片集中在「下一關的說明頁」與結算畫面，讓玩家慢慢看
+  let badgeT = 0;
+  function unlock(id, silent) {
+    if (!KMAP[id] || G.cards.has(id)) return;
+    G.cards.add(id);
+    const all = new Set(store.get('bsf-cards', []));
+    all.add(id);
+    store.set('bsf-cards', [...all]);
+    if (silent) return;
+    G.fresh.push(id);
+    SFX.card();
+    const b = $('kbadge');
+    b.textContent = `💡 +1 知識卡（${G.cards.size}/${KNOW.length}）`;
+    b.classList.add('show');
+    clearTimeout(badgeT);
+    badgeT = setTimeout(() => b.classList.remove('show'), 1800);
+  }
+  function freshCardsHtml() {
+    if (!G.fresh.length) return '';
+    const html = `<div class="ktitle">💡 剛剛解鎖的知識卡（${G.fresh.length} 張）</div>
+      <div class="kgrid">${G.fresh.map(id => { const k = KMAP[id]; return `<div class="kitem"><b>${k.icon} ${k.title}</b>${k.text}<div class="ksrc">${k.src}</div></div>`; }).join('')}</div>`;
+    G.fresh = [];
+    return html;
+  }
+  function clearCards() { G.fresh = []; clearTimeout(badgeT); $('kbadge').classList.remove('show'); }
+
+  function showPanel(html) { $('panel').innerHTML = `<div class="card">${html}</div>`; }
+  function hidePanel() { $('panel').innerHTML = ''; }
+  function showUI(id) { ['prepUI', 'feedUI', 'sortUI', 'quizUI'].forEach(x => $(x).classList.toggle('hidden', x !== id)); }
+  function setTimebar(frac, text) {
+    const tb = $('timebar');
+    if (frac == null) { tb.classList.add('hidden'); return; }
+    tb.classList.remove('hidden');
+    $('timefill').style.width = clamp(frac, 0, 1) * 100 + '%';
+    $('timefill').classList.toggle('low', frac < 0.25);
+    $('timetext').textContent = text || '';
+  }
+  function comboMult() { return Math.min(4, 1 + Math.floor(G.combo / 5)); }
+  let lastShownScore = 0;
+  function updateHUD() {
+    const s = Math.round(G.score);
+    const el = $('score');
+    el.textContent = s;
+    if (s !== lastShownScore) { el.classList.add('bump'); setTimeout(() => el.classList.remove('bump'), 150); lastShownScore = s; }
+    $('hearts').textContent = G.hearts > 0 ? '❤️'.repeat(G.hearts) + '🤍'.repeat(Math.max(0, 3 - G.hearts)) : '💔';
+    const m = comboMult();
+    $('combo').textContent = m > 1 ? `×${m}` : '';
+    $('muteBtn').textContent = SFX.on ? '🔊' : '🔇';
+  }
+  function addScore(n) {
+    G.score = Math.max(0, G.score + n);
+    if (G.stage[G.scene] !== undefined) G.stage[G.scene] += n;
+    updateHUD();
+  }
+
+  /* -------------------------------------------------------------------
+     輸入
+  ------------------------------------------------------------------- */
+  const keys = new Set();
+  const ptr = { active: false, id: null, x: 0, y: 0, type: 'mouse', lastMove: -1e9, used: false };
+  addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    keys.add(k);
+    if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) e.preventDefault();
+    if (e.repeat) return;
+    if (k === 'escape' || k === 'p') { togglePause(); return; }
+    if (k === 'enter') { const b = document.querySelector('#panel .go'); if (b) { b.click(); return; } }
+    if (G.paused || G.counting) return;
+    const sc = scenes[G.scene];
+    if (sc && sc.key) sc.key(k);
+  });
+  addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
+  addEventListener('blur', () => keys.clear());
+  cv.addEventListener('pointerdown', e => {
+    SFX.init();
+    ptr.active = true; ptr.id = e.pointerId; ptr.type = e.pointerType;
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.lastMove = performance.now(); ptr.used = true;
+    try { cv.setPointerCapture(e.pointerId); } catch (_) { /* 略過 */ }
+  });
+  cv.addEventListener('pointermove', e => {
+    if (ptr.active && e.pointerId !== ptr.id) return;
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.lastMove = performance.now();
+    if (!ptr.active) ptr.type = e.pointerType;
+    if (e.pointerType === 'mouse') ptr.used = true;
+  });
+  const ptrUp = e => { if (e.pointerId === ptr.id) { ptr.active = false; ptr.id = null; } };
+  cv.addEventListener('pointerup', ptrUp);
+  cv.addEventListener('pointercancel', ptrUp);
+  cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') ptr.lastMove = -1e9; });
+  function bindBtn(id, fn) {
+    $(id).addEventListener('pointerdown', e => { e.preventDefault(); SFX.init(); if (!G.paused && !G.counting) fn(); });
+  }
+  $('muteBtn').addEventListener('click', () => { SFX.init(); SFX.on = !SFX.on; store.set('bsf-sound', SFX.on); updateHUD(); });
+  $('pauseBtn').addEventListener('click', () => togglePause());
+  document.addEventListener('visibilitychange', () => { if (document.hidden && !G.paused && PLAY_SCENES.includes(G.scene)) togglePause(); });
+
+  function togglePause() {
+    if (!PLAY_SCENES.includes(G.scene)) return;
+    if (G.paused) {
+      G.paused = false; hidePanel(); $('pauseBtn').textContent = '⏸';
+      return;
+    }
+    G.paused = true; $('pauseBtn').textContent = '▶';
+    showPanel(`<div class="icon">⏸</div><h2>暫停中</h2>
+      <div class="sub">目前 ${Math.round(G.score)} 分｜已解鎖知識卡 ${G.cards.size} / ${KNOW.length}</div>
+      <div class="btns"><button class="go" id="resumeBtn">繼續</button><button class="ghost" id="homeBtn">回首頁</button></div>`);
+    $('resumeBtn').onclick = () => togglePause();
+    $('homeBtn').onclick = () => { G.paused = false; $('pauseBtn').textContent = '⏸'; goTitle(); };
+  }
+
+  /* -------------------------------------------------------------------
+     黑水虻幼蟲（黑色、扁平、分節；身體由路徑平滑取樣）
+  ------------------------------------------------------------------- */
+  function makeLarva() { return { x: 0, y: 0, a: 0, v: 0, path: [], n: 8, inv: 0, chew: 0, swallow: -1, phase: 0 }; }
+  const SEG = 11; // 真實黑水虻幼蟲：頭部 + 11 個體節
+  function pushPath(o) {
+    const last = o.path[0];
+    if (!last) { o.path.unshift({ x: o.x, y: o.y }); return; }
+    if (Math.hypot(o.x - last.x, o.y - last.y) >= 1.2) o.path.unshift({ x: o.x, y: o.y });
+    const maxLen = (SEG + 3) * bodyW(o) * 1.2;
+    let acc = 0;
+    for (let i = 1; i < o.path.length; i++) {
+      acc += Math.hypot(o.path[i].x - o.path[i - 1].x, o.path[i].y - o.path[i - 1].y);
+      if (acc > maxLen) { o.path.length = i + 1; break; }
+    }
+  }
+  // 半寬：吃越多越肥（不是越長），跟真的幼蟲一樣
+  function bodyW(o) { return (9.5 + Math.min(o.n, 34) * 0.24) * U; }
+  // 依指定弧長在路徑上取點
+  function samplePathAt(path, targets) {
+    const out = [];
+    if (!path.length) return out;
+    let acc = 0, k = 0;
+    while (k < targets.length && targets[k] <= 0) { out.push({ x: path[0].x, y: path[0].y }); k++; }
+    for (let i = 1; i < path.length && k < targets.length; i++) {
+      const a = path[i - 1], b = path[i];
+      const d = Math.hypot(b.x - a.x, b.y - a.y);
+      while (k < targets.length && acc + d >= targets[k]) {
+        const t = d ? (targets[k] - acc) / d : 0;
+        out.push({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) });
+        k++;
+      }
+      acc += d;
+    }
+    return out;
+  }
+  // 體寬輪廓：頭端尖細 → 後段最寬 → 尾端鈍圓
+  function segWidth(t) {
+    if (t < 0.58) return 0.42 + 0.58 * Math.sin((t / 0.58) * Math.PI / 2);
+    return 1 - 0.2 * Math.pow((t - 0.58) / 0.42, 2);
+  }
+  // 每個體節固定的表皮斑點位置（不會每格亂跳）
+  const SPECKS = Array.from({ length: SEG + 1 }, () => Array.from({ length: 5 }, () => [rand(-0.6, 0.6), rand(-0.75, 0.75), rand(0.05, 0.11)]));
+
+  function drawLarva(o, opts = {}) {
+    const w = bodyW(o);
+    const segLen = w * 0.7;           // 體節短而寬：整隻長寬比約 4:1
+    const SUB = 4;                    // 每節細分取樣，輪廓才平滑
+    const moving = clamp(o.v / (150 * U), 0, 1);
+    // 蠕動波：體節輪流收縮、伸長
+    const bounds = [0];
+    for (let i = 0; i < SEG; i++) bounds.push(bounds[i] + segLen * (1 + 0.12 * (0.25 + moving) * Math.sin(o.phase - i * 0.85)));
+    const targets = [];
+    for (let i = 0; i < SEG; i++) for (let j = 0; j < SUB; j++) targets.push(lerp(bounds[i], bounds[i + 1], j / SUB));
+    targets.push(bounds[SEG]);
+    const pts = samplePathAt(o.path, targets);
+    if (pts.length < 6) return;
+    const N = pts.length;
+    const total = SEG * SUB;
+    const alpha = opts.alpha == null ? 1 : opts.alpha;
+    // 每個取樣點：方向、法線、半寬
+    const P = pts.map((p, k) => {
+      const a = pts[Math.max(0, k - 1)], b = pts[Math.min(N - 1, k + 1)];
+      let dx = a.x - b.x, dy = a.y - b.y;
+      const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+      const t = k / total;
+      let ww = w * segWidth(t);
+      if (o.swallow >= 0) ww *= 1 + 0.16 * Math.exp(-Math.pow(t - o.swallow, 2) / 0.006);
+      return { x: p.x, y: p.y, dx, dy, nx: -dy, ny: dx, w: ww };
+    });
+    const blob = (ox, oy, grow) => {
+      ctx.beginPath();
+      for (const q of P) { const r = q.w * 0.92 + grow; ctx.moveTo(q.x + ox + r, q.y + oy); ctx.arc(q.x + ox, q.y + oy, r, 0, TAU); }
+      const tl = P[N - 1], r = tl.w * 0.95 + grow; // 鈍圓的尾端
+      ctx.moveTo(tl.x + ox + r, tl.y + oy); ctx.arc(tl.x + ox, tl.y + oy, r, 0, TAU);
+    };
+    const spine = (off, from, to) => {
+      ctx.beginPath();
+      for (let k = from; k < to; k++) {
+        const q = P[k], x = q.x + q.nx * q.w * off, y = q.y + q.ny * q.w * off;
+        if (k === from) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+    };
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // 陰影
+    ctx.fillStyle = 'rgba(0,0,0,0.32)'; blob(3, 5, 1); ctx.fill();
+    // 體側短剛毛（稀疏、細短，不像腳）
+    ctx.strokeStyle = 'rgba(176,156,124,0.5)';
+    ctx.lineWidth = Math.max(0.6, w * 0.045);
+    ctx.beginPath();
+    for (let i = 1; i <= SEG; i++) {
+      const q = P[Math.min(N - 1, i * SUB - 2)];
+      if (!q) continue;
+      for (const sd of [1, -1]) {
+        const ex = q.x + q.nx * q.w * 0.9 * sd, ey = q.y + q.ny * q.w * 0.9 * sd;
+        ctx.moveTo(ex, ey);
+        ctx.lineTo(ex + (q.nx * sd * 0.7 - q.dx * 0.7) * w * 0.26, ey + (q.ny * sd * 0.7 - q.dy * 0.7) * w * 0.26);
+      }
+    }
+    // 尾端一圈短毛
+    const tl = P[N - 1];
+    for (let j = -2; j <= 2; j++) {
+      const a = Math.atan2(-tl.dy, -tl.dx) + j * 0.35;
+      ctx.moveTo(tl.x + Math.cos(a) * tl.w * 0.9, tl.y + Math.sin(a) * tl.w * 0.9);
+      ctx.lineTo(tl.x + Math.cos(a) * tl.w * 1.22, tl.y + Math.sin(a) * tl.w * 1.22);
+    }
+    ctx.stroke();
+    // 外緣（較深）＋ 身體
+    ctx.fillStyle = '#0b0907'; blob(0, 0, Math.max(1, w * 0.07)); ctx.fill();
+    ctx.fillStyle = '#221c18'; blob(0, 0, 0); ctx.fill();
+    // 扁平身體的受光面：背部中央較亮、兩側漸暗
+    ctx.strokeStyle = 'rgba(120,104,88,0.28)';
+    ctx.lineWidth = w * 0.95;
+    spine(0.05, 2, N - 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(160,142,120,0.22)';
+    ctx.lineWidth = w * 0.42;
+    spine(0.12, 3, N - 3); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,240,220,0.10)';
+    ctx.lineWidth = w * 0.14;
+    spine(0.22, 4, N - 4); ctx.stroke();
+    // 體節環溝（往尾端微彎的橫紋），前緣一條細亮線
+    for (let i = 1; i < SEG; i++) {
+      const q = P[i * SUB];
+      if (!q) break;
+      const k = q.w * 0.93, bow = q.w * 0.32;
+      const ax = q.x + q.nx * k, ay = q.y + q.ny * k, bx = q.x - q.nx * k, by = q.y - q.ny * k;
+      const cx = q.x - q.dx * bow, cy = q.y - q.dy * bow;
+      ctx.strokeStyle = 'rgba(0,0,0,0.7)';
+      ctx.lineWidth = Math.max(1, w * 0.11);
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.quadraticCurveTo(cx, cy, bx, by); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,236,210,0.09)';
+      ctx.lineWidth = Math.max(0.7, w * 0.05);
+      const sh = w * 0.1;
+      ctx.beginPath();
+      ctx.moveTo(ax + q.dx * sh, ay + q.dy * sh); ctx.quadraticCurveTo(cx + q.dx * sh, cy + q.dy * sh, bx + q.dx * sh, by + q.dy * sh);
+      ctx.stroke();
+    }
+    // 皮革質感的細斑
+    ctx.fillStyle = 'rgba(255,240,220,0.06)';
+    for (let i = 1; i <= SEG; i++) {
+      const q = P[Math.min(N - 1, i * SUB - 2)];
+      if (!q) continue;
+      for (const [sx, sy, sr] of SPECKS[i]) {
+        ctx.beginPath();
+        ctx.arc(q.x + q.nx * q.w * sy + q.dx * segLen * sx * 0.4, q.y + q.ny * q.w * sy + q.dy * segLen * sx * 0.4, sr * w, 0, TAU);
+        ctx.fill();
+      }
+    }
+    // 頭部：小、尖、略縮在第一節裡，帶口鉤和短觸角
+    const h = P[0];
+    const ang = Math.atan2(h.dy, h.dx);
+    const bob = o.chew > 0 ? Math.sin(o.chew * 30) * w * 0.1 : 0;
+    ctx.translate(h.x, h.y);
+    ctx.rotate(ang);
+    ctx.translate(-w * 0.05 + bob, 0);
+    const hw = w * 0.34;
+    const hg = ctx.createLinearGradient(0, -hw, 0, hw);
+    hg.addColorStop(0, '#3d342c'); hg.addColorStop(0.5, '#15110e'); hg.addColorStop(1, '#060504');
+    ctx.fillStyle = hg;
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.1, -hw);
+    ctx.quadraticCurveTo(w * 0.42, -hw * 0.95, w * 0.74, -hw * 0.25);
+    ctx.quadraticCurveTo(w * 0.82, 0, w * 0.74, hw * 0.25);
+    ctx.quadraticCurveTo(w * 0.42, hw * 0.95, -w * 0.1, hw);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,238,215,0.15)';
+    ctx.beginPath(); ctx.ellipse(w * 0.3, -hw * 0.42, w * 0.2, hw * 0.15, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(160,145,120,0.75)';
+    ctx.lineWidth = Math.max(0.6, w * 0.045);
+    ctx.beginPath();
+    for (const sd of [-1, 1]) { ctx.moveTo(w * 0.6, sd * hw * 0.35); ctx.lineTo(w * 0.78, sd * hw * 0.62); }
+    ctx.stroke();
+    const open = o.chew > 0 ? 0.08 + Math.abs(Math.sin(o.chew * 40)) * 0.14 : 0.04;
+    ctx.strokeStyle = '#a89f90';
+    ctx.lineWidth = Math.max(0.9, w * 0.07);
+    for (const sd of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(w * 0.66, sd * hw * 0.12);
+      ctx.quadraticCurveTo(w * 0.88, sd * w * (0.05 + open), w * 0.93, sd * w * (0.01 + open * 0.5));
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* =====================================================================
+     場景：首頁
+  ===================================================================== */
+  const scenes = {};
+  const demo = makeLarva();
+  demo.n = 22;
+  let demoT = 0;
+
+  function goTitle() {
+    clearCards();
+    G.scene = 'title';
+    $('hud').classList.add('hidden');
+    showUI(null);
+    setTimebar(null);
+    const best = store.get('bsf-best', 0);
+    const owned = store.get('bsf-cards', []).length;
+    showPanel(`
+      <div class="icon">🪰</div>
+      <h1>黑水虻：廚餘大胃王</h1>
+      <div class="sub">豬不能吃的廚餘，交給黑水虻！<br>帶領幼蟲完成一次「廚餘全循環」</div>
+      <ul>
+        <li>🔨 <b>第 1 關｜前處理</b>：破碎熟廚餘，把水分調到剛剛好</li>
+        <li>🐛 <b>第 2 關｜幼蟲大胃王</b>：60 秒吃掉最多廚餘，避開塑膠和金屬</li>
+        <li>♻️ <b>第 3 關｜產出分流</b>：蟲體變飼料、生質油，蟲糞變肥料</li>
+        <li>💡 <b>第 4 關｜知識快問快答</b>：答對解鎖更多知識卡</li>
+      </ul>
+      <div class="best">${best ? `最高紀錄 <b>${best}</b> 分　｜　` : ''}知識圖鑑 <b>${owned}</b> / ${KNOW.length}</div>
+      <div class="btns"><button class="go" id="startBtn">開始挑戰</button><button class="ghost" id="dexBtn">知識圖鑑</button></div>
+      <div class="foot">惜物一｜AI 創想 Zero Waste — 廚餘減量行動</div>`);
+    $('startBtn').onclick = () => { SFX.init(); SFX.click(); resetGame(); goStage('prep'); };
+    $('dexBtn').onclick = () => { SFX.init(); SFX.click(); showDex(); };
+    Object.assign(demo, { x: W / 2, y: H * 0.5, a: 0, v: 90 * U, path: [] });
+  }
+  function kgrid(owned) {
+    return `<div class="kgrid">${KNOW.map(k => owned.has(k.id)
+      ? `<div class="kitem"><b>${k.icon} ${k.title}</b>${k.text}</div>`
+      : `<div class="kitem locked"><b>🔒 ？？？</b>玩遊戲解鎖這張知識卡</div>`).join('')}</div>`;
+  }
+  function showDex() {
+    const owned = new Set(store.get('bsf-cards', []));
+    showPanel(`<div class="icon">📚</div><h2>知識圖鑑 ${owned.size} / ${KNOW.length}</h2>
+      <div class="sub">內容整理自「惜物一」小組簡報</div>${kgrid(owned)}
+      <div class="btns"><button class="go" id="backBtn">回首頁</button></div>`);
+    $('backBtn').onclick = () => { SFX.click(); goTitle(); };
+  }
+  scenes.title = {
+    update(dt) {
+      demoT += dt;
+      demo.a += Math.sin(demoT * 0.6) * dt * 1.3;
+      const m = 70 * U;
+      if (demo.x < m || demo.x > W - m || demo.y < m || demo.y > H - m) {
+        const want = Math.atan2(H / 2 - demo.y, W / 2 - demo.x);
+        let da = want - demo.a; while (da > Math.PI) da -= TAU; while (da < -Math.PI) da += TAU;
+        demo.a += clamp(da, -2 * dt, 2 * dt);
+      }
+      demo.v = 90 * U;
+      demo.x += Math.cos(demo.a) * demo.v * dt; demo.y += Math.sin(demo.a) * demo.v * dt;
+      demo.phase += dt * 8;
+      pushPath(demo);
+    },
+    draw() { drawBg(); drawLarva(demo); },
+  };
+
+  /* =====================================================================
+     關卡說明 + 倒數
+  ===================================================================== */
+  const INTRO = {
+    prep: {
+      icon: '🔨', title: '第 1 關｜前處理',
+      lines: [
+        '台灣的熟廚餘<b>油、鹽高、水分多</b>，直接倒給幼蟲會出問題。',
+        '① 連續點 <b>🔨 破碎</b>，把廚餘打碎。',
+        '② 用 <b>🪵 加木屑</b>（變乾）和 <b>💧 加水</b>（變濕），讓指針停在<b style="color:#2f8f5b">綠色區</b> 3 秒。',
+        '電腦：空白鍵破碎、← 加木屑、→ 加水。越快完成分數越高。',
+      ],
+    },
+    feed: {
+      icon: '🐛', title: '第 2 關｜幼蟲大胃王（60 秒）',
+      lines: [
+        '<b>手機</b>：手指按住畫面，幼蟲會爬向手指的位置，放開會慢慢往前。',
+        '<b>電腦</b>：移動滑鼠，或用方向鍵／WASD。',
+        '🍎🥬🍌🍚 廚餘 <b>+10</b>，幼蟲會越吃越胖；連續吃有 <b>Combo ×4</b>。🍊 黃金果皮 <b>+30</b>，💖 補一條命。',
+        '🥤🔋🥫🛍️ 塑膠和金屬<b>不能分解</b>，碰到扣一條命！',
+        '吃越多堆肥越熱，太熱幼蟲會變慢：按 <b>💨 通風</b>（空白鍵）降溫。',
+      ],
+    },
+    sort: {
+      icon: '♻️', title: '第 3 關｜產出分流',
+      lines: [
+        '黑水虻吃完廚餘後，產出<b>全部再利用</b>！',
+        '🐛 蟲體 → <b>🐔 動物飼料</b> 或 <b>⛽ 生質油</b>',
+        '🟫 蟲糞 → <b>🌱 有機肥料</b>',
+        '共 10 個產物，點下方按鈕（或鍵盤 1／2／3）。答錯會告訴你正確答案。',
+      ],
+    },
+    quiz: {
+      icon: '💡', title: '第 4 關｜知識快問快答',
+      lines: [
+        '剛剛解鎖的知識，你記住了嗎？',
+        '共 3 題，每題 15 秒。答對 <b>+40</b>，越快答對加越多。',
+        '答對還會<b>解鎖新的知識卡</b>！',
+      ],
+    },
+  };
+  function goStage(name) {
+    G.scene = 'intro';
+    showUI(null);
+    setTimebar(null);
+    $('hud').classList.remove('hidden');
+    $('stageName').textContent = { prep: '第 1 關', feed: '第 2 關', sort: '第 3 關', quiz: '第 4 關' }[name];
+    const it = INTRO[name];
+    showPanel(`<div class="icon">${it.icon}</div><h2>${it.title}</h2>
+      ${freshCardsHtml()}
+      <ul>${it.lines.map(l => `<li>${l}</li>`).join('')}</ul>
+      <div class="btns"><button class="go" id="goBtn">準備好了！</button></div>`);
+    $('goBtn').onclick = () => {
+      SFX.init(); SFX.click(); hidePanel();
+      G.scene = name;
+      scenes[name].enter();
+      countdown();
+    };
+  }
+  function countdown() {
+    G.counting = true;
+    const el = $('countdown');
+    el.classList.remove('hidden');
+    const seq = ['3', '2', '1', '開始！'];
+    let i = 0;
+    const step = () => {
+      if (G.scene === 'title') { el.classList.add('hidden'); G.counting = false; return; }
+      if (i >= seq.length) { el.classList.add('hidden'); G.counting = false; return; }
+      el.innerHTML = `<span>${seq[i]}</span>`;
+      if (i < 3) SFX.tick(); else SFX.goTone();
+      i++;
+      setTimeout(step, i === seq.length ? 550 : 700);
+    };
+    step();
+  }
+  scenes.intro = { update() {}, draw() { drawBg(); } };
+
+  /* =====================================================================
+     第 1 關：前處理
+  ===================================================================== */
+  const prep = { phase: 'crush', crush: 0, m: 0.86, hold: 0, t: 0, chunks: [], done: false };
+  const PREP_FOOD = ['🍗', '🍜', '🍚', '🥟', '🍖', '🥬', '🍳', '🍤', '🍝'];
+  const HOLD_NEED = 3;
+  const ZONE = [0.42, 0.6];
+
+  scenes.prep = {
+    enter() {
+      Object.assign(prep, { phase: 'crush', crush: 0, m: 0.86, hold: 0, t: 0, done: false });
+      prep.chunks = Array.from({ length: 10 }, (_, i) => ({ e: PREP_FOOD[i % PREP_FOOD.length], a: rand(0, TAU), r: rand(0, 1), s: rand(0.85, 1.15) }));
+      showUI('prepUI');
+      $('crushBtn').classList.remove('hidden');
+      $('chipBtn').classList.add('hidden');
+      $('waterBtn').classList.add('hidden');
+    },
+    crush() {
+      if (prep.phase !== 'crush') return;
+      prep.crush = Math.min(1, prep.crush + 0.07);
+      if (prep.crush >= 0.5) unlock('pig');
+      SFX.crush(); vibrate(15);
+      G.shake = 6;
+      burst(W / 2, grinderY() + 30 * U, ['#c98a4b', '#e3b26a', '#8a5a2b', '#f3d9a4'], 9, 240);
+      if (prep.crush >= 1) {
+        prep.phase = 'moist';
+        $('crushBtn').classList.add('hidden');
+        $('chipBtn').classList.remove('hidden');
+        $('waterBtn').classList.remove('hidden');
+        SFX.good();
+        unlock('burn');
+        toast('破碎完成！現在把水分調到<b style="color:#2f8f5b">綠色區</b>', 'good', 2600);
+      }
+    },
+    chips() { if (prep.phase === 'moist' && !prep.done) { prep.m = clamp(prep.m - 0.07, 0, 1); SFX.click(); burst(W / 2, gaugeY() - 50 * U, ['#b8925f', '#c9a46e'], 6, 120); } },
+    water() { if (prep.phase === 'moist' && !prep.done) { prep.m = clamp(prep.m + 0.055, 0, 1); SFX.click(); burst(W / 2, gaugeY() - 50 * U, ['#4aa3df', '#9fd3f5'], 6, 120); } },
+    key(k) {
+      if (k === ' ') this.crush();
+      if (k === 'arrowleft' || k === 'a' || k === '1') this.chips();
+      if (k === 'arrowright' || k === 'd' || k === '2') this.water();
+    },
+    update(dt) {
+      prep.t += dt;
+      prep.chunks.forEach(c => { c.a += dt * (0.5 + prep.crush * 2.5); });
+      if (prep.phase === 'moist' && !prep.done) {
+        // 廚餘會持續滲水，指針慢慢往「太濕」漂
+        prep.m = clamp(prep.m + dt * (0.03 + Math.sin(prep.t * 1.7) * 0.025), 0, 1);
+        const inZone = prep.m >= ZONE[0] && prep.m <= ZONE[1];
+        prep.hold = inZone ? prep.hold + dt : Math.max(0, prep.hold - dt * 1.2);
+        if (prep.hold >= HOLD_NEED) {
+          prep.done = true;
+          const bonus = Math.round(clamp(100 - prep.t * 2.5, 30, 100));
+          addScore(bonus);
+          SFX.win(); vibrate([20, 40, 20]);
+          floatText(W / 2, gaugeY() - 120 * U, `前處理完成 +${bonus}`, '#ffe066', 30);
+          burst(W / 2, gaugeY() - 40 * U, ['#6fd39a', '#ffe066', '#ffffff'], 30, 260);
+          unlock('prep');
+          setTimeout(() => { if (G.scene === 'prep') goStage('feed'); }, 2400);
+        }
+      }
+      updateFx(dt);
+    },
+    draw() {
+      drawBg();
+      ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(0, 0, W, H);
+      if (prep.phase === 'crush') drawGrinder(); else drawGauge();
+      drawFx();
+    },
+  };
+  bindBtn('crushBtn', () => scenes.prep.crush());
+  bindBtn('chipBtn', () => scenes.prep.chips());
+  bindBtn('waterBtn', () => scenes.prep.water());
+
+  function grinderY() { return ARENA.y + ARENA.h * 0.46; }
+  function gaugeY() { return ARENA.y + ARENA.h * 0.68; }
+  function drawGrinder() {
+    const cx = W / 2, cy = grinderY(), s = U;
+    const sx = G.shake ? rand(-G.shake, G.shake) * 0.5 : 0;
+    ctx.save(); ctx.translate(sx, 0);
+    // 機身
+    const body = ctx.createLinearGradient(cx - 120 * s, 0, cx + 120 * s, 0);
+    body.addColorStop(0, '#6c7a7b'); body.addColorStop(0.5, '#a7b4b5'); body.addColorStop(1, '#5f6b6c');
+    ctx.fillStyle = body;
+    roundRect(cx - 120 * s, cy - 40 * s, 240 * s, 150 * s, 18 * s); ctx.fill();
+    ctx.fillStyle = '#2f3a3b'; roundRect(cx - 100 * s, cy - 28 * s, 200 * s, 44 * s, 10 * s); ctx.fill();
+    // 進料斗
+    const hop = ctx.createLinearGradient(0, cy - 150 * s, 0, cy - 40 * s);
+    hop.addColorStop(0, '#d5dddd'); hop.addColorStop(1, '#98a5a6');
+    ctx.fillStyle = hop;
+    ctx.beginPath();
+    ctx.moveTo(cx - 150 * s, cy - 150 * s); ctx.lineTo(cx + 150 * s, cy - 150 * s);
+    ctx.lineTo(cx + 90 * s, cy - 40 * s); ctx.lineTo(cx - 90 * s, cy - 40 * s); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#5f6b6c'; ctx.lineWidth = 3 * s; ctx.stroke();
+    // 廚餘（越碎越小）
+    const size = (46 - prep.crush * 30) * s;
+    prep.chunks.forEach((c, i) => {
+      const px = cx + Math.cos(c.a + i) * (58 + c.r * 42) * s * (1 - prep.crush * 0.5);
+      const py = cy - 102 * s + Math.sin(c.a * 1.3 + i) * 16 * s + prep.crush * 32 * s;
+      drawEmoji(c.e, px, py, size * c.s, 1 - prep.crush * 0.35, Math.sin(c.a) * 0.35);
+    });
+    for (const gx of [-46, 46]) drawGear(cx + gx * s, cy - 6 * s, 24 * s, prep.t * (gx > 0 ? -1 : 1) * (1.5 + prep.crush * 6));
+    // 出料
+    ctx.fillStyle = '#4e342e'; roundRect(cx - 62 * s, cy + 108 * s, 124 * s, 22 * s, 8 * s); ctx.fill();
+    for (let i = 0; i < Math.floor(prep.crush * 14); i++) {
+      ctx.fillStyle = ['#8a5a2b', '#a87a44', '#6b4423'][i % 3];
+      ctx.beginPath(); ctx.arc(cx - 50 * s + (i % 7) * 16 * s, cy + 118 * s - Math.floor(i / 7) * 6 * s, 4 * s, 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+    // 進度
+    const bw = Math.min(280 * s, W * 0.7), bx = cx - bw / 2, by = cy + 150 * s;
+    ctx.fillStyle = 'rgba(255,255,255,0.22)'; roundRect(bx, by, bw, 18 * s, 9 * s); ctx.fill();
+    ctx.fillStyle = '#5cc88c'; roundRect(bx, by, Math.max(18 * s, bw * prep.crush), 18 * s, 9 * s); ctx.fill();
+    label(`破碎進度 ${Math.round(prep.crush * 100)}%`, cx, by + 42 * s, 20 * s, '#fff');
+    label('熟廚餘', cx, ARENA.y + 24 * U, 22 * U, '#fff');
+  }
+  function drawGear(x, y, r, a) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(a);
+    ctx.fillStyle = '#c9d2d3';
+    for (let i = 0; i < 8; i++) { ctx.rotate(Math.PI / 4); ctx.fillRect(-r * 0.16, -r * 1.15, r * 0.32, r * 0.4); }
+    ctx.beginPath(); ctx.arc(0, 0, r * 0.85, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#2f3a3b'; ctx.beginPath(); ctx.arc(0, 0, r * 0.3, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+  function drawGauge() {
+    const cx = W / 2, cy = gaugeY(), R = Math.min(170 * U, W * 0.38);
+    const ang = v => Math.PI + v * Math.PI;
+    ctx.lineCap = 'butt';
+    ctx.lineWidth = 34 * U;
+    [[0, ZONE[0], '#e8913a'], [ZONE[0], ZONE[1], '#3fbf74'], [ZONE[1], 1, '#3d93d6']].forEach(([a, b, c]) => {
+      ctx.strokeStyle = c; ctx.beginPath(); ctx.arc(cx, cy, R, ang(a), ang(b)); ctx.stroke();
+    });
+    ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 2;
+    for (let i = 0; i <= 20; i++) {
+      const a = ang(i / 20), r1 = R + 20 * U, r2 = R + (i % 5 ? 26 : 32) * U;
+      ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2); ctx.stroke();
+    }
+    label('太乾', cx - R * 0.82, cy - R * 0.28, 17 * U, '#ffd8b0');
+    label('適中', cx, cy - R - 46 * U, 20 * U, '#b9f5cf');
+    label('太濕', cx + R * 0.82, cy - R * 0.28, 17 * U, '#bfe3fb');
+    const a = ang(prep.m);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 7 * U; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * R * 0.92, cy + Math.sin(a) * R * 0.92); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, cy, 12 * U, 0, TAU); ctx.fill();
+    const p = clamp(prep.hold / HOLD_NEED, 0, 1);
+    const ry = cy + 64 * U;
+    ctx.lineWidth = 9 * U;
+    ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.beginPath(); ctx.arc(cx, ry, 30 * U, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = '#3fbf74'; ctx.beginPath(); ctx.arc(cx, ry, 30 * U, -Math.PI / 2, -Math.PI / 2 + p * TAU); ctx.stroke();
+    label(prep.done ? '✔' : (HOLD_NEED - prep.hold).toFixed(1), cx, ry, 18 * U, '#fff');
+    drawEmoji('🥣', cx, cy - R * 0.45, 62 * U);
+    label('水分計', cx, ARENA.y + 24 * U, 22 * U, '#fff');
+  }
+
+  /* =====================================================================
+     第 2 關：幼蟲大胃王
+  ===================================================================== */
+  const FOODS = [
+    { e: '🍎', n: '果皮' }, { e: '🥬', n: '菜葉' }, { e: '🍌', n: '香蕉皮' }, { e: '🍞', n: '吐司邊' },
+    { e: '🍚', n: '剩飯' }, { e: '🍉', n: '西瓜皮' }, { e: '🥕', n: '紅蘿蔔頭' }, { e: '🍅', n: '番茄' }, { e: '🥔', n: '馬鈴薯皮' },
+  ];
+  const HAZARDS = [{ e: '🥤', n: '塑膠杯' }, { e: '🔋', n: '電池' }, { e: '🥫', n: '鐵罐' }, { e: '🛍️', n: '塑膠袋' }];
+  const FEED_TIME = 60;
+  const larva = makeLarva();
+  const feed = { t: 0, items: [], temp: 0.15, ventCd: 0, spawnT: 0, done: false, hintT: 0, steam: 0, warned: false };
+  // 依分數解鎖的知識卡
+  const FEED_UNLOCKS = [[80, 'who'], [180, 'global'], [300, 'person'], [430, 'ghg'], [580, 'carbon'], [760, 'taiwan']];
+
+  scenes.feed = {
+    enter() {
+      Object.assign(feed, { t: 0, items: [], temp: 0.15, ventCd: 0, spawnT: 0, done: false, hintT: 0, steam: 0, warned: false });
+      Object.assign(larva, makeLarva(), { x: ARENA.x + ARENA.w / 2, y: ARENA.y + ARENA.h * 0.6, a: -Math.PI / 2, n: 8 });
+      for (let i = 0; i < 160; i++) larva.path.push({ x: larva.x, y: larva.y + i * 1.2 });
+      G.combo = 0;
+      ptr.used = false;
+      showUI('feedUI');
+      for (let i = 0; i < 7; i++) spawnItem('food');
+      spawnItem('hazard'); spawnItem('hazard');
+      updateTempUI();
+      setTimebar(1, `${FEED_TIME} 秒`);
+    },
+    key(k) { if (k === ' ') vent(); },
+    update(dt) {
+      if (feed.done) { updateFx(dt); larva.v *= 0.9; return; }
+      feed.t += dt;
+      const left = FEED_TIME - feed.t;
+      setTimebar(left / FEED_TIME, `${Math.ceil(Math.max(0, left))} 秒`);
+      if (left <= 0) { endFeed(false); return; }
+
+      steerLarva(dt);
+      larva.inv = Math.max(0, larva.inv - dt);
+      larva.chew = Math.max(0, larva.chew - dt);
+      if (larva.swallow >= 0) { larva.swallow += dt * 1.4; if (larva.swallow > 1.1) larva.swallow = -1; }
+
+      // 溫濕度
+      feed.temp = clamp(feed.temp + dt * 0.011, 0, 1.05);
+      feed.ventCd = Math.max(0, feed.ventCd - dt);
+      if (feed.temp >= 0.8 && !feed.warned) { feed.warned = true; toast('🔥 太熱了！按「通風」降溫', 'bad', 1600); unlock('care'); }
+      if (feed.temp < 0.6) feed.warned = false;
+      if (feed.temp >= 1) { loseHeart('🔥 太熱了！幼蟲受不了', true); feed.temp = 0.55; }
+      if (feed.temp >= 0.8) {
+        feed.steam -= dt;
+        if (feed.steam <= 0) {
+          feed.steam = 0.06;
+          particles.push({ x: rand(ARENA.x, ARENA.x + ARENA.w), y: ARENA.y + ARENA.h, vx: rand(-10, 10), vy: -rand(60, 120) * U, g: 0, life: 1.4, max: 1.4, r: rand(3, 7) * U, c: 'rgba(255,240,230,0.25)' });
+        }
+      }
+      updateTempUI();
+
+      // 物品生成
+      feed.spawnT -= dt;
+      let foods = 0, hz = 0;
+      for (const it of feed.items) { if (it.kind === 'hazard') hz++; else foods++; }
+      if (feed.spawnT <= 0) {
+        feed.spawnT = 0.4;
+        if (foods < 8) spawnItem(Math.random() < 0.07 ? 'gold' : (Math.random() < 0.035 && G.hearts < 3 ? 'heart' : 'food'));
+        if (hz < 2 + Math.floor(feed.t / 15)) spawnItem('hazard');
+      }
+
+      // 物品移動、吸附、碰撞
+      const w = bodyW(larva);
+      const mouthX = larva.x + Math.cos(larva.a) * w * 0.8, mouthY = larva.y + Math.sin(larva.a) * w * 0.8;
+      for (let i = feed.items.length - 1; i >= 0; i--) {
+        const it = feed.items[i];
+        it.age += dt; it.life -= dt;
+        if (it.kind === 'hazard') {
+          it.x += it.vx * dt; it.y += it.vy * dt;
+          if (it.x < ARENA.x + it.r || it.x > ARENA.x + ARENA.w - it.r) { it.vx *= -1; it.x = clamp(it.x, ARENA.x + it.r, ARENA.x + ARENA.w - it.r); }
+          if (it.y < ARENA.y + it.r || it.y > ARENA.y + ARENA.h - it.r) { it.vy *= -1; it.y = clamp(it.y, ARENA.y + it.r, ARENA.y + ARENA.h - it.r); }
+        }
+        if (it.life <= 0) { feed.items.splice(i, 1); continue; }
+        if (it.age < 0.3) continue;
+        const dx = mouthX - it.x, dy = mouthY - it.y, d = Math.hypot(dx, dy);
+        if (it.kind !== 'hazard') {
+          // 嘴巴附近的食物會被吸過去（操控更準、更順手）
+          const reach = w * 3.2 + it.r;
+          if (d < reach && d > 0.01) {
+            const pull = (1 - d / reach) * 260 * U * dt;
+            it.x += dx / d * Math.min(pull, d); it.y += dy / d * Math.min(pull, d);
+          }
+          if (d < w * 0.9 + it.r * 0.7) { feed.items.splice(i, 1); eatItem(it); }
+        } else {
+          const hd = Math.hypot(larva.x - it.x, larva.y - it.y);
+          if (hd < w * 0.75 + it.r * 0.55 && larva.inv <= 0) { feed.items.splice(i, 1); hitHazard(it); }
+        }
+      }
+      if (G.combo > 0 && G.time - G.lastEat > 1.8) { G.combo = 0; updateHUD(); }
+      updateFx(dt);
+    },
+    draw() {
+      const sx = G.shake ? rand(-G.shake, G.shake) : 0, sy = G.shake ? rand(-G.shake, G.shake) : 0;
+      ctx.save(); ctx.translate(sx, sy);
+      drawBg(true);
+      drawBinFrame();
+      ctx.save();
+      roundRect(ARENA.x, ARENA.y, ARENA.w, ARENA.h, 14); ctx.clip();
+      for (const it of feed.items) drawItem(it);
+      drawLarva(larva, { alpha: larva.inv > 0 ? 0.72 + 0.28 * Math.cos(larva.inv * 9) : 1 });
+      ctx.restore();
+      drawFx();
+      // 觸控目標標記
+      if (ptr.active && ptr.type !== 'mouse' && !feed.done) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(ptr.x, ptr.y, 16 + Math.sin(G.time * 8) * 2, 0, TAU); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.25)';
+        ctx.beginPath(); ctx.arc(ptr.x, ptr.y, 6, 0, TAU); ctx.fill();
+      }
+      // 開場提示
+      if (!ptr.used && feed.t < 6 && !feed.done) {
+        const a = clamp(1 - Math.max(0, feed.t - 4.5) / 1.5, 0, 1);
+        ctx.globalAlpha = a;
+        const fx = W / 2 + Math.cos(G.time * 2) * 60 * U, fy = ARENA.y + ARENA.h * 0.3 + Math.sin(G.time * 2) * 20 * U;
+        drawEmoji('👆', fx, fy, 42 * U, a);
+        label('按住畫面，幼蟲會爬向手指', W / 2, ARENA.y + ARENA.h * 0.3 + 60 * U, 18 * U, '#fff');
+        ctx.globalAlpha = 1;
+      }
+      ctx.restore();
+      if (feed.temp >= 0.8) {
+        const k = (feed.temp - 0.8) / 0.2;
+        const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.max(W, H) * 0.72);
+        g.addColorStop(0, 'rgba(255,70,0,0)');
+        g.addColorStop(1, `rgba(255,70,0,${0.18 + 0.22 * k * (0.7 + 0.3 * Math.sin(G.time * 3))})`);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      }
+    },
+  };
+  bindBtn('ventBtn', () => vent());
+
+  function steerLarva(dt) {
+    const maxV = (165 + Math.min(larva.n, 32) * 1.4) * U * (feed.temp >= 0.8 ? 0.55 : 1);
+    let want = null, targetV = maxV * 0.55;
+    const kx = (keys.has('arrowright') || keys.has('d') ? 1 : 0) - (keys.has('arrowleft') || keys.has('a') ? 1 : 0);
+    const ky = (keys.has('arrowdown') || keys.has('s') ? 1 : 0) - (keys.has('arrowup') || keys.has('w') ? 1 : 0);
+    const mouseLive = ptr.type === 'mouse' && ptr.lastMove > -1e8;
+    if (kx || ky) { want = Math.atan2(ky, kx); targetV = maxV; }
+    else if ((ptr.active && ptr.type !== 'mouse') || mouseLive) {
+      const tx = clamp(ptr.x, ARENA.x + 10, ARENA.x + ARENA.w - 10), ty = clamp(ptr.y, ARENA.y + 10, ARENA.y + ARENA.h - 10);
+      const dx = tx - larva.x, dy = ty - larva.y, d = Math.hypot(dx, dy);
+      if (d > 4) want = Math.atan2(dy, dx);
+      // 接近目標時減速，停得準
+      targetV = maxV * clamp((d - 6 * U) / (70 * U), 0, 1);
+    }
+    if (want !== null) {
+      let da = want - larva.a;
+      while (da > Math.PI) da -= TAU;
+      while (da < -Math.PI) da += TAU;
+      const turn = (7.5 + (1 - larva.v / maxV) * 5) * dt;
+      larva.a += clamp(da, -turn, turn);
+      if (Math.abs(da) > 1.6) targetV *= 0.6;
+    }
+    const acc = 900 * U * dt;
+    larva.v += clamp(targetV - larva.v, -acc * 1.4, acc);
+    // 分小步移動，速度快時也不會穿過東西
+    const steps = Math.max(1, Math.ceil(larva.v * dt / (4 * U)));
+    const m = bodyW(larva) + 4;
+    for (let s = 0; s < steps; s++) {
+      larva.x += Math.cos(larva.a) * larva.v * dt / steps;
+      larva.y += Math.sin(larva.a) * larva.v * dt / steps;
+      if (larva.x < ARENA.x + m) { larva.x = ARENA.x + m; larva.a = Math.PI - larva.a; }
+      if (larva.x > ARENA.x + ARENA.w - m) { larva.x = ARENA.x + ARENA.w - m; larva.a = Math.PI - larva.a; }
+      if (larva.y < ARENA.y + m) { larva.y = ARENA.y + m; larva.a = -larva.a; }
+      if (larva.y > ARENA.y + ARENA.h - m) { larva.y = ARENA.y + ARENA.h - m; larva.a = -larva.a; }
+      pushPath(larva);
+    }
+    larva.phase += dt * (3 + larva.v / (16 * U));
+  }
+  function drawItem(it) {
+    const pop = it.age < 0.35 ? 1 - Math.pow(1 - it.age / 0.35, 3) * 1 + Math.sin(it.age * 18) * 0.06 * (1 - it.age / 0.35) : 1;
+    const fade = it.life < 0.6 ? it.life / 0.6 : 1;
+    const bob = Math.sin(G.time * 2.6 + it.seed) * 2.5 * U;
+    const y = it.y + bob;
+    ctx.globalAlpha = 0.3 * fade;
+    ctx.fillStyle = '#000';
+    ctx.beginPath(); ctx.ellipse(it.x + 2, it.y + it.r * 0.85, it.r * 0.8, it.r * 0.28, 0, 0, TAU); ctx.fill();
+    ctx.globalAlpha = 1;
+    if (it.kind === 'gold') {
+      const g = ctx.createRadialGradient(it.x, y, 2, it.x, y, it.r * 2.2);
+      g.addColorStop(0, `rgba(255,214,70,${0.7 * fade})`); g.addColorStop(1, 'rgba(255,214,70,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(it.x, y, it.r * 2.2, 0, TAU); ctx.fill();
+    }
+    if (it.kind === 'hazard') {
+      ctx.save();
+      ctx.strokeStyle = `rgba(255,70,60,${0.85 * fade})`; ctx.lineWidth = 2.5;
+      ctx.setLineDash([6, 5]); ctx.lineDashOffset = -G.time * 12;
+      ctx.beginPath(); ctx.arc(it.x, y, it.r * 1.12, 0, TAU); ctx.stroke();
+      ctx.restore();
+    }
+    // 快消失前：外圈倒數環（不閃爍）
+    if (it.life < 3 && it.kind !== 'hazard') {
+      ctx.strokeStyle = `rgba(255,255,255,${0.7 * fade})`; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(it.x, y, it.r * 1.2, -Math.PI / 2, -Math.PI / 2 + (it.life / 3) * TAU); ctx.stroke();
+    }
+    drawEmoji(it.e, it.x, y, it.r * 2 * pop, fade, it.kind === 'hazard' ? Math.sin(G.time * 1.5 + it.seed) * 0.25 : 0);
+  }
+  function spawnItem(kind) {
+    const r = (kind === 'hazard' ? 20 : kind === 'gold' ? 19 : 17) * U;
+    let x, y, tries = 0;
+    do {
+      x = rand(ARENA.x + r + 12, ARENA.x + ARENA.w - r - 12);
+      y = rand(ARENA.y + r + 12, ARENA.y + ARENA.h - r - 12);
+      tries++;
+    } while ((Math.hypot(x - larva.x, y - larva.y) < 140 * U || feed.items.some(o => Math.hypot(o.x - x, o.y - y) < r * 2.6)) && tries < 25);
+    const base = kind === 'hazard' ? pick(HAZARDS) : kind === 'gold' ? { e: '🍊', n: '黃金果皮' } : kind === 'heart' ? { e: '💖', n: '生命' } : pick(FOODS);
+    const sp = kind === 'hazard' ? rand(22, 45 + feed.t * 0.6) * U : 0, dir = rand(0, TAU);
+    feed.items.push({
+      kind, e: base.e, n: base.n, x, y, r,
+      vx: Math.cos(dir) * sp, vy: Math.sin(dir) * sp,
+      age: 0, life: kind === 'hazard' ? rand(10, 15) : kind === 'food' ? rand(11, 17) : 8, seed: rand(0, 10),
+    });
+  }
+  function eatItem(it) {
+    larva.chew = 0.3;
+    larva.swallow = 0;
+    if (it.kind === 'heart') {
+      G.hearts = Math.min(3, G.hearts + 1);
+      SFX.heart(); updateHUD(); vibrate(20);
+      floatText(it.x, it.y - 10, '+1 ❤️', '#ff9cbf', 26);
+      burst(it.x, it.y, ['#ff8fb1', '#ffd1e0'], 18);
+      return;
+    }
+    G.combo = G.time - G.lastEat < 1.8 ? G.combo + 1 : 1;
+    G.lastEat = G.time;
+    G.maxCombo = Math.max(G.maxCombo, G.combo);
+    const mult = comboMult();
+    const hot = feed.temp >= 0.8;
+    const base = it.kind === 'gold' ? 30 : 10;
+    const pts = Math.round(base * mult * (hot ? 0.5 : 1));
+    addScore(pts);
+    G.eaten++;
+    G.kg += it.kind === 'gold' ? 0.5 : 0.2;
+    if (it.kind === 'gold') { G.golden++; SFX.gold(); vibrate(25); unlock('sdg'); } else SFX.eat(G.combo);
+    larva.n = Math.min(34, larva.n + 1);
+    feed.temp = clamp(feed.temp + 0.02, 0, 1.05);
+    floatText(it.x, it.y - 10, `+${pts}${mult > 1 ? ' ×' + mult : ''}`, it.kind === 'gold' ? '#ffe066' : '#ffffff', it.kind === 'gold' ? 30 : 22);
+    burst(it.x, it.y, it.kind === 'gold' ? ['#ffe066', '#ffb300', '#fff3b0'] : ['#9be15d', '#f6d365', '#ff9a8b', '#c8ffb0'], it.kind === 'gold' ? 24 : 12);
+    if ([5, 10, 15, 20].includes(G.combo)) floatText(W / 2, ARENA.y + 40 * U, `🔥 ${G.combo} 連吃！×${comboMult()}`, '#ffb347', 26);
+    for (const [s, id] of FEED_UNLOCKS) if (G.stage.feed >= s) unlock(id);
+  }
+  function hitHazard(it) {
+    G.hits++;
+    larva.n = Math.max(6, larva.n - 3);
+    burst(it.x, it.y, ['#9aa0a6', '#e0e0e0', '#ff6b6b'], 14, 200);
+    loseHeart(`❌ ${it.n}不能分解！`, false);
+  }
+  function loseHeart(msg) {
+    G.hearts--;
+    G.combo = 0;
+    larva.inv = 1.6;
+    G.shake = 10;
+    SFX.bad(); vibrate([40, 30, 40]);
+    burst(larva.x, larva.y, ['#ff5252', '#ff8a80', '#ffffff'], 18, 200);
+    toast(msg, 'bad', 1400);
+    updateHUD();
+    if (G.hearts <= 0) endFeed(true);
+  }
+  function vent() {
+    if (G.scene !== 'feed' || feed.ventCd > 0 || feed.done) return;
+    feed.temp = Math.max(0, feed.temp - 0.42);
+    feed.ventCd = 3.5;
+    unlock('care');
+    SFX.vent();
+    for (let i = 0; i < 34; i++) {
+      particles.push({ x: ARENA.x, y: rand(ARENA.y, ARENA.y + ARENA.h), vx: rand(380, 700) * U, vy: rand(-30, 30), g: 0, life: rand(0.5, 0.9), max: 0.9, r: rand(2, 4) * U, c: 'rgba(200,235,255,0.75)' });
+    }
+    updateTempUI();
+  }
+  function updateTempUI() {
+    $('tempFill').style.width = clamp(feed.temp * 100, 3, 100) + '%';
+    const t = $('tempText');
+    if (feed.temp >= 0.8) { t.textContent = '過熱！幼蟲變慢'; t.className = 'hot'; }
+    else if (feed.temp > 0.6) { t.textContent = '偏高'; t.className = 'warn'; }
+    else { t.textContent = '正常'; t.className = ''; }
+    const b = $('ventBtn');
+    const cd = feed.ventCd > 0;
+    if (b.disabled !== cd || cd) {
+      b.disabled = cd;
+      b.innerHTML = cd ? `💨 ${feed.ventCd.toFixed(1)}<small>冷卻中</small>` : '💨 通風<small>空白鍵</small>';
+    }
+  }
+  function endFeed(dead) {
+    if (feed.done) return;
+    feed.done = true;
+    setTimebar(null);
+    if (dead) {
+      G.gameOver = true;
+      toast('💔 幼蟲撐不住了…', 'bad', 2200);
+      setTimeout(showResult, 2000);
+    } else {
+      SFX.win();
+      toast(`⏰ 時間到！共吃掉 ${G.eaten} 份廚餘`, 'good', 2200);
+      setTimeout(() => { if (G.scene === 'feed') goStage('sort'); }, 2200);
+    }
+  }
+
+  /* =====================================================================
+     第 3 關：產出分流
+  ===================================================================== */
+  const PRODUCTS = [
+    { e: '🐛', n: '乾燥幼蟲', bin: 'feed', why: '蟲體富含蛋白質，可做動物飼料' },
+    { e: '🥣', n: '蟲體蛋白粉', bin: 'feed', why: '蟲體加工後可做動物飼料' },
+    { e: '🛢️', n: '蟲體油脂', bin: 'oil', why: '蟲體的油脂可做生質油' },
+    { e: '🫗', n: '萃取出的油', bin: 'oil', why: '從蟲體萃取的油可做生質油' },
+    { e: '🟫', n: '蟲糞', bin: 'fert', why: '蟲糞是有機肥料，回到農田' },
+    { e: '🪴', n: '蟲糞堆肥土', bin: 'fert', why: '蟲糞做成的肥料讓作物長大' },
+  ];
+  const BIN_NAME = { feed: '🐔 動物飼料', oil: '⛽ 生質油', fert: '🌱 有機肥料' };
+  const SORT_N = 10;
+  const sortS = { queue: [], cur: null, t: 0, limit: 5, flash: 0, flashOk: true, done: false, grown: 0, idx: 0, lock: 0 };
+
+  scenes.sort = {
+    enter() {
+      const q = [];
+      for (let i = 0; i < SORT_N; i++) q.push(PRODUCTS[i % PRODUCTS.length]);
+      Object.assign(sortS, { queue: shuffle(q), cur: null, t: 0, limit: 5, flash: 0, done: false, grown: 0, idx: 0, lock: 0 });
+      showUI('sortUI');
+      nextProduct();
+    },
+    key(k) {
+      if (k === '1' || k === 'arrowleft') choose('feed');
+      if (k === '2' || k === 'arrowdown') choose('oil');
+      if (k === '3' || k === 'arrowright') choose('fert');
+    },
+    update(dt) {
+      updateFx(dt);
+      sortS.flash = Math.max(0, sortS.flash - dt);
+      sortS.lock = Math.max(0, sortS.lock - dt);
+      if (sortS.done || !sortS.cur || sortS.lock > 0) return;
+      sortS.t += dt;
+      setTimebar(null);
+      if (sortS.t >= sortS.limit) {
+        G.sortTotal++;
+        addScore(-5);
+        SFX.wrong();
+        toast(`⌛ 太慢了！「${sortS.cur.n}」→ ${BIN_NAME[sortS.cur.bin]}<br><small>${sortS.cur.why}</small>`, 'bad', 2200);
+        sortS.flashOk = false; sortS.flash = 0.5;
+        sortS.lock = 0.9;
+        setTimeout(nextProduct, 900);
+      }
+    },
+    draw() {
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#a9defa'); g.addColorStop(0.55, '#e9f8ff'); g.addColorStop(0.56, '#8bc34a'); g.addColorStop(1, '#4f7f2a');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      drawEmoji('☀️', W - 64 * U, ARENA.y + 50 * U, 56 * U);
+      const rowY = H * 0.64;
+      for (let i = 0; i < 9; i++) {
+        const x = (i + 0.5) * W / 9;
+        const grow = clamp(sortS.grown / 3 - i * 0.06, 0, 1);
+        drawEmoji(grow > 0.66 ? '🥬' : grow > 0.25 ? '🌿' : '🌱', x, rowY + (i % 2) * 12 * U, (22 + grow * 26) * U);
+      }
+      drawEmoji('🐔', W * 0.12, H * 0.53, 42 * U);
+      drawEmoji('🐟', W * 0.88, H * 0.51, 36 * U);
+      // 第一版樣式：產物放在白色圓形上，沿著輸送帶從左往右移動
+      const by = ARENA.y + ARENA.h * 0.34;
+      ctx.fillStyle = '#455a64'; roundRect(W * 0.12, by + 40 * U, W * 0.76, 24 * U, 12 * U); ctx.fill();
+      ctx.fillStyle = '#90a4ae';
+      for (let x = W * 0.12 + ((G.time * 80) % 30); x < W * 0.88 - 12; x += 30) ctx.fillRect(x, by + 46 * U, 12, 12 * U);
+      if (sortS.cur) {
+        const p = clamp(sortS.t / sortS.limit, 0, 1);
+        const x = lerp(W * 0.2, W * 0.8, p);
+        ctx.fillStyle = sortS.flash > 0 ? (sortS.flashOk ? 'rgba(46,204,113,0.6)' : 'rgba(231,76,60,0.6)') : 'rgba(255,255,255,0.9)';
+        ctx.beginPath(); ctx.arc(x, by, 52 * U, 0, TAU); ctx.fill();
+        drawEmoji(sortS.cur.e, x, by - 2 * U, 64 * U, 1, Math.sin(G.time * 6) * 0.08);
+        label(sortS.cur.n, x, by - 66 * U, 24 * U, '#1f2d1f', true);
+        ctx.fillStyle = 'rgba(0,0,0,0.15)'; roundRect(W * 0.2, by + 76 * U, W * 0.6, 10 * U, 5 * U); ctx.fill();
+        ctx.fillStyle = p > 0.7 ? '#e74c3c' : '#2e7d4f'; roundRect(W * 0.2, by + 76 * U, Math.max(0, W * 0.6 * (1 - p)), 10 * U, 5 * U); ctx.fill();
+      }
+      label(`答對 ${G.sortRight} / ${G.sortTotal}`, W / 2, ARENA.y + 16 * U, 20 * U, '#1f2a22', true);
+      drawFx();
+    },
+  };
+  document.querySelectorAll('.bin').forEach(b => {
+    b.addEventListener('pointerdown', e => { e.preventDefault(); SFX.init(); if (!G.paused && !G.counting) choose(b.dataset.bin, b); });
+  });
+  function nextProduct() {
+    if (G.scene !== 'sort') return;
+    if (!sortS.queue.length) {
+      sortS.cur = null; sortS.done = true;
+      setTimebar(null);
+      unlock('loop');
+      if (G.sortTotal && G.sortRight / G.sortTotal >= 0.8) unlock('chiayi');
+      SFX.win();
+      toast(`分流完成！答對 ${G.sortRight} / ${G.sortTotal}`, 'good', 2200);
+      setTimeout(() => { if (G.scene === 'sort') goStage('quiz'); }, 2400);
+      return;
+    }
+    sortS.cur = sortS.queue.pop();
+    sortS.idx++;
+    sortS.t = 0;
+    sortS.limit = Math.max(3.2, 5 - (sortS.idx - 1) * 0.2);
+  }
+  function choose(bin, btn) {
+    if (G.scene !== 'sort' || !sortS.cur || sortS.done || sortS.lock > 0) return;
+    const ok = bin === sortS.cur.bin;
+    G.sortTotal++;
+    const b = btn || document.querySelector(`.bin[data-bin="${bin}"]`);
+    if (b) { b.classList.add(ok ? 'right' : 'wrong'); setTimeout(() => b.classList.remove('right', 'wrong'), 350); }
+    const cy = ARENA.y + ARENA.h * 0.34, cx = lerp(W * 0.2, W * 0.8, clamp(sortS.t / sortS.limit, 0, 1));
+    if (ok) {
+      G.sortRight++;
+      const pts = 15 + Math.round((1 - sortS.t / sortS.limit) * 10);
+      addScore(pts);
+      if (bin === 'fert') sortS.grown++;
+      SFX.good(); vibrate(15);
+      floatText(cx, cy - 40 * U, `+${pts}`, '#2f8f5b', 30);
+      burst(cx, cy, ['#2ecc71', '#a8e6cf', '#ffffff'], 16);
+      toast(`✔ ${sortS.cur.why}`, 'good', 1400);
+      sortS.lock = 0.5;
+    } else {
+      addScore(-5);
+      SFX.wrong(); vibrate(40);
+      toast(`「${sortS.cur.n}」→ ${BIN_NAME[sortS.cur.bin]}<br><small>${sortS.cur.why}</small>`, 'bad', 2200);
+      sortS.lock = 0.9;
+    }
+    sortS.flashOk = ok; sortS.flash = 0.5;
+    setTimeout(nextProduct, ok ? 500 : 900);
+  }
+
+  /* =====================================================================
+     第 4 關：知識快問快答
+  ===================================================================== */
+  const Q_TIME = 15;
+  const quiz = { list: [], i: 0, t: 0, answered: false, done: false };
+  scenes.quiz = {
+    enter() {
+      // 優先出已解鎖卡片的題目，再補其他題
+      const have = shuffle(QUIZ.filter(q => G.cards.has(q.k)));
+      const rest = shuffle(QUIZ.filter(q => !G.cards.has(q.k)));
+      quiz.list = [...have.slice(0, 2), ...rest, ...have.slice(2)].slice(0, 3);
+      quiz.i = 0; quiz.done = false;
+      showUI('quizUI');
+      renderQ();
+    },
+    key(k) {
+      const n = { 1: 0, 2: 1, 3: 2 }[k];
+      if (n !== undefined) { const b = document.querySelectorAll('.qopt')[n]; if (b) b.click(); }
+    },
+    update(dt) {
+      updateFx(dt);
+      if (quiz.done || quiz.answered) return;
+      quiz.t += dt;
+      setTimebar(1 - quiz.t / Q_TIME, `${Math.ceil(Math.max(0, Q_TIME - quiz.t))} 秒`);
+      if (quiz.t >= Q_TIME) answer(-1);
+    },
+    draw() { drawBg(); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, 0, W, H); drawFx(); },
+  };
+  function renderQ() {
+    const q = quiz.list[quiz.i];
+    quiz.t = 0; quiz.answered = false;
+    quiz.opts = shuffle(q.a.map((t, j) => ({ t, right: j === 0 })));
+    $('quizUI').innerHTML = `<div class="qcard">
+      <div class="qnum">第 ${quiz.i + 1} / ${quiz.list.length} 題</div>
+      <div class="qtext">${q.q}</div>
+      ${quiz.opts.map((o, j) => `<button class="qopt" data-j="${j}">${j + 1}. ${o.t}</button>`).join('')}
+      <div id="qexp"></div></div>`;
+    document.querySelectorAll('.qopt').forEach(b => b.addEventListener('click', () => { if (!G.paused && !G.counting) answer(+b.dataset.j); }));
+  }
+  function answer(j) {
+    if (quiz.answered || quiz.done) return;
+    quiz.answered = true;
+    const q = quiz.list[quiz.i], k = KMAP[q.k];
+    const btns = document.querySelectorAll('.qopt');
+    btns.forEach((b, n) => { b.disabled = true; if (quiz.opts[n].right) b.classList.add('right'); });
+    const ok = j >= 0 && quiz.opts[j].right;
+    if (ok) {
+      const pts = 40 + Math.round((1 - quiz.t / Q_TIME) * 20);
+      G.quizRight++;
+      addScore(pts);
+      SFX.good(); vibrate(15);
+      floatText(W / 2, 90, `+${pts}`, '#ffe066', 30);
+      unlock(q.k, true);
+    } else {
+      if (j >= 0) btns[j].classList.add('wrong');
+      SFX.wrong(); vibrate(40);
+    }
+    $('qexp').innerHTML = `<div class="qexp">${ok ? '✔ 答對了！' : j < 0 ? '⌛ 時間到！' : '✘ 差一點！'} ${k.icon} ${k.text}</div>`;
+    setTimebar(null);
+    setTimeout(() => {
+      if (G.scene !== 'quiz') return;
+      quiz.i++;
+      if (quiz.i >= quiz.list.length) {
+        quiz.done = true;
+        $('quizUI').innerHTML = '';
+        unlock('home', true);
+        setTimeout(() => { if (G.scene === 'quiz') showResult(); }, 600);
+      } else renderQ();
+    }, 3200);
+  }
+
+  /* =====================================================================
+     結算
+  ===================================================================== */
+  function showResult() {
+    G.scene = 'result';
+    showUI(null);
+    setTimebar(null);
+    clearCards();
+    if (!G.gameOver) unlock('korea', true);
+    const s = Math.round(G.score);
+    const best = store.get('bsf-best', 0);
+    const newBest = s > best;
+    if (newBest) store.set('bsf-best', s);
+    const stars = G.gameOver ? 0 : s >= 1400 ? 3 : s >= 900 ? 2 : 1;
+    const rank = G.gameOver ? '幼蟲倒下了，再挑戰一次！'
+      : ['', '見習分解者', '循環農業達人', '黑水虻養殖大師'][stars];
+    const national = 72, total = 2115, pct = (national / total * 100).toFixed(1);
+    if (!G.gameOver) SFX.win();
+    const row = (name, v) => `<tr><td>${name}</td><td class="n">${v >= 0 ? '+' : ''}${Math.round(v)}</td></tr>`;
+    showPanel(`
+      <div class="icon">${G.gameOver ? '🐛' : '🎉'}</div>
+      <div class="stars">${[1, 2, 3].map(i => `<span class="${i <= stars ? '' : 'off'}">⭐</span>`).join('')}</div>
+      <div class="rank">${rank}</div>
+      <div class="big-score">${s} 分</div>
+      <div class="best">${newBest ? '🏆 新紀錄！' : `最高紀錄 <b>${best}</b> 分`}</div>
+      <table class="breakdown">
+        ${row('🔨 前處理', G.stage.prep)}
+        ${row(`🐛 幼蟲大胃王（吃了 ${G.eaten} 份，處理 ${G.kg.toFixed(1)} kg，最高連吃 ${G.maxCombo}）`, G.stage.feed)}
+        ${G.gameOver ? '' : row(`♻️ 產出分流（答對 ${G.sortRight} / ${G.sortTotal}）`, G.stage.sort)}
+        ${G.gameOver ? '' : row(`💡 快問快答（答對 ${G.quizRight} / 3）`, G.stage.quiz)}
+      </table>
+      <div class="fact">📊 <b>真實世界：</b>2025 年全國黑水虻每天約處理 <b>${national} 公噸</b>廚餘，
+        但全國廚餘每天約 <b>${total.toLocaleString()} 公噸</b>，只占約 <b>${pct}%</b>。
+        <div class="bar2"><div style="width:${Math.max(2, +pct)}%"></div></div>
+        環境部目標：2026 年底每日 213 公噸，2027 年 6 月起 237 公噸。最根本的方法，還是從自己開始少產生廚餘。</div>
+      <div class="ktitle">💡 本局解鎖知識卡 ${G.cards.size} / ${KNOW.length}</div>
+      ${kgrid(G.cards)}
+      <div class="btns"><button class="go" id="againBtn">再玩一次</button><button class="ghost" id="homeBtn2">回首頁</button></div>
+      <div class="foot">資料來源：惜物一小組簡報（UNEP、UNFCCC、中央社、上下游、公視、Eawag、TVBS）</div>`);
+    $('againBtn').onclick = () => { SFX.click(); hidePanel(); clearCards(); resetGame(); goStage('prep'); };
+    $('homeBtn2').onclick = () => { SFX.click(); goTitle(); };
+  }
+  scenes.result = { update(dt) { updateFx(dt); }, draw() { drawBg(); drawFx(); } };
+
+  /* -------------------------------------------------------------------
+     繪圖工具
+  ------------------------------------------------------------------- */
+  function roundRect(x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function label(text, x, y, size, color, noStroke) {
+    ctx.font = `800 ${size}px "Microsoft JhengHei","PingFang TC",sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (!noStroke) { ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.strokeText(text, x, y); }
+    ctx.fillStyle = color; ctx.fillText(text, x, y);
+  }
+
+  /* -------------------------------------------------------------------
+     主迴圈
+  ------------------------------------------------------------------- */
+  let resizeT = 0;
+  addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(layout, 120); });
+  layout();
+  updateHUD();
+  goTitle();
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(1 / 30, Math.max(0, (now - last) / 1000));
+    last = now;
+    const sc = scenes[G.scene];
+    if (!G.paused) {
+      G.time += dt;
+      if (!G.counting) sc.update(dt);
+      else updateFx(dt);
+    }
+    sc.draw();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  window.__BSF = { G, prep, feed, larva, sortS, quiz, scenes, choose, answer, vent, KNOW };
+})();
+
+</script>
+</body>
+</html>
